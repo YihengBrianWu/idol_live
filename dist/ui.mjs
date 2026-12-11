@@ -41,6 +41,68 @@ export function button(className, ...children) {
   return control;
 }
 export const $ = (id) => document.getElementById(id);
+
+export function confirmAction({ title, message, confirmLabel, danger = false }) {
+  if ($('app-confirm')) return Promise.resolve(false);
+  const cancel = button('button outline', '取消');
+  cancel.autofocus = true;
+  const action = button('button primary' + (danger ? ' confirm-danger' : ''), confirmLabel);
+  const heading = element('h2', '', title);
+  heading.id = 'app-confirm-title';
+  const description = element('p', '', message);
+  description.id = 'app-confirm-description';
+  const dialog = element('dialog', 'app-confirm', heading, description, element('div', 'form-actions', cancel, action));
+  dialog.id = 'app-confirm';
+  dialog.setAttribute('aria-labelledby', heading.id);
+  dialog.setAttribute('aria-describedby', description.id);
+  cancel.onclick = () => dialog.close();
+  action.onclick = () => dialog.close('confirmed');
+  document.body.append(dialog);
+  return new Promise((resolve) => {
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+      resolve(dialog.returnValue === 'confirmed');
+    }, { once: true });
+    dialog.showModal();
+  });
+}
+
+let fieldErrorId = 0;
+export function showFieldErrors(form) {
+  const errors = new Map();
+  const clear = (control) => {
+    const hint = errors.get(control);
+    if (!hint) return;
+    const descriptions = (control.getAttribute('aria-describedby') || '').split(' ').filter((id) => id && id !== hint.id);
+    if (descriptions.length) control.setAttribute('aria-describedby', descriptions.join(' '));
+    else control.removeAttribute('aria-describedby');
+    control.removeAttribute('aria-invalid');
+    hint.remove();
+    errors.delete(control);
+  };
+  form.addEventListener('invalid', (event) => {
+    const control = event.target;
+    const label = control.closest('label');
+    if (!label) return;
+    event.preventDefault();
+    if (!errors.has(control)) {
+      const hint = element('span', 'field-error');
+      hint.id = 'field-error-' + ++fieldErrorId;
+      hint.setAttribute('role', 'alert');
+      label.append(hint);
+      errors.set(control, hint);
+      const descriptions = control.getAttribute('aria-describedby');
+      control.setAttribute('aria-describedby', descriptions ? descriptions + ' ' + hint.id : hint.id);
+    }
+    control.setAttribute('aria-invalid', 'true');
+    errors.get(control).textContent = control.validity.valueMissing ? '请填写此项。'
+      : control.type === 'url' && control.validity.typeMismatch ? '请输入完整的链接。' : control.validationMessage;
+    if (control === form.querySelector('input:invalid, select:invalid, textarea:invalid')) control.focus();
+  }, true);
+  form.addEventListener('input', ({ target }) => { if (target.validity?.valid) clear(target); });
+  form.addEventListener('reset', () => errors.forEach((_, control) => clear(control)));
+}
+
 export async function api(path, init) {
   const response = await fetch(path, init);
   const data = await response.json();

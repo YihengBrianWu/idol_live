@@ -1,8 +1,14 @@
 export const categories = { personal: '个人切', group: '团切', special: '特殊切' };
 export const chekiTargetId = (kind, id) => kind + ':' + id;
+export const chekiNoteLimit = 500;
+export const defaultChekiTypeName = '3寸';
+export const defaultChekiType = (types) => types.find(({ name }) =>
+  name.normalize('NFKC').replace(/\s+/gu, '') === defaultChekiTypeName);
 
 export function chekiUrl(params = {}) {
-  const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value != null && value !== '')).toString();
+  const search = params instanceof URLSearchParams ? params : new URLSearchParams(Object.entries(params).flatMap(([key, value]) =>
+    (Array.isArray(value) ? value : [value]).filter((item) => item != null && item !== '').map((item) => [key, item])));
+  const query = search.toString();
   return '/cheki' + (query ? '?' + query : '');
 }
 

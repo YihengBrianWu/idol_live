@@ -1,10 +1,9 @@
-import { cities, shortDate } from './dates.mjs';
+import { cities } from './dates.mjs';
 import { $, api, button, element, hydrateIcons, iconElement, link, post } from './ui.mjs';
 import { chekiTargetId, chekiUrl, money } from './cheki-data.mjs';
 import { displayName, followChange, followedMembers, followLabels as labels, followSelected, indexMembers } from './idol-data.mjs';
 
 const pageSize = 16;
-const chinaDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' });
 const cityChoices = [['all', '全部城市'], ...Object.entries(cities)];
 const markers = { group: 'star', oshi: 'star', like: 'heart' };
 const dialog = $('idol-dialog');
@@ -12,8 +11,7 @@ const dialogBody = $('idol-dialog-body');
 const chosenCity = new URL(location.href).searchParams.get('city');
 const state = {
   city: Object.hasOwn(cities, chosenCity) ? chosenCity : 'all',
-  view: 'all', query: '', limit: pageSize, ready: false, loading: false,
-  refreshing: false, saving: false, opened: '', reviewedAt: '',
+  view: 'all', query: '', limit: pageSize, ready: false, saving: false, opened: '',
   groups: new Map(), affiliations: new Map(), index: [], preferences: { groups: {}, members: {} },
 };
 
@@ -231,8 +229,7 @@ function savedMembers(pieces) {
 function savedView(groups, members) {
   const sections = [];
   if (groups.length) {
-    sections.push(element('section', 'idol-saved-section', element('h3', '', '团推'),
-      element('div', 'idol-grid', ...groups.map(({ group, found }) => groupCard(group, found)))));
+    sections.push(element('section', 'idol-saved-section', element('h3', '', '团推'), groupGrid(groups)));
   }
   for (const status of ['oshi', 'like']) {
     const rows = members.filter((person) => person.status === status);
@@ -240,6 +237,27 @@ function savedView(groups, members) {
       element('ul', 'member-list', ...rows.map(({ group, member, former }) => memberRow(group, member, { saved: true, former })))));
   }
   return sections;
+}
+
+function groupGrid(rows) {
+  return element('div', 'idol-grid', ...rows.map(({ group, found }) => groupCard(group, found)));
+}
+
+function directorySections(results) {
+  const visible = results.slice(0, state.limit);
+  if (state.city !== 'all') return [groupGrid(visible)];
+
+  const counts = new Map();
+  for (const { group } of results) counts.set(group.city, (counts.get(group.city) || 0) + 1);
+  return Object.entries(cities).flatMap(([city, label]) => {
+    const rows = visible.filter(({ group }) => group.city === city);
+    if (!rows.length) return [];
+    const heading = element('h3', 'idol-city-heading', label, element('small', '', counts.get(city) + ' 个团体'));
+    heading.id = 'idol-city-' + city;
+    const section = element('section', 'idol-city-section', heading, groupGrid(rows));
+    section.setAttribute('aria-labelledby', heading.id);
+    return [section];
+  });
 }
 
 function emptyList(message, allowSearch) {
@@ -261,15 +279,9 @@ function render() {
   $('saved-count').hidden = !follows;
   $('all-groups').setAttribute('aria-pressed', String(!saved));
   $('saved-groups').setAttribute('aria-pressed', String(saved));
-  const filtered = [...state.groups.values()].filter(inCity);
-  const checked = filtered.map(({ checkedAt }) => checkedAt && chinaDate.format(new Date(checkedAt))).filter(Boolean).sort().at(-1);
-  const updated = $('idol-updated');
-  updated.hidden = !filtered.length;
-  updated.textContent = '资料 ' + shortDate(checked || state.reviewedAt);
   const add = new URLSearchParams({ new: 'group' });
   if (state.city !== 'all') add.set('city', state.city);
   $('idol-add').href = '/manage?' + add;
-  $('idol-refresh').disabled = state.refreshing || !filtered.length;
   for (const cityButton of $('idol-cities').children) {
     const { city } = cityButton.dataset;
     cityButton.setAttribute('aria-pressed', String(city === state.city));
@@ -289,10 +301,9 @@ function render() {
     ]));
   } else {
     $('idol-result-count').textContent = results.length + ' 个团体';
-    list.replaceChildren(results.length ? element('div', 'idol-grid',
-      ...results.slice(0, state.limit).map(({ group, found }) => groupCard(group, found)))
-      : emptyList(!state.groups.size ? '还没有添加团体。'
-        : parts.length ? '没搜到团体或成员，试试换个名字或城市。' : '这个城市暂未收录团体。', true));
+    list.replaceChildren(...(results.length ? directorySections(results)
+      : [emptyList(!state.groups.size ? '还没有添加团体。'
+        : parts.length ? '没搜到团体或成员，试试换个名字或城市。' : '这个城市暂未收录团体。', true)]));
     const remaining = results.length - state.limit;
     more.hidden = remaining <= 0;
     if (remaining > 0) $('idol-more-button').textContent = '显示更多团体（还有 ' + remaining + ' 个）';
@@ -301,12 +312,9 @@ function render() {
 }
 
 async function load() {
-  if (state.loading) return;
-  state.loading = true;
   try {
     const data = await api('/api/idols');
     state.preferences = data.preferences;
-    state.reviewedAt = data.reviewedAt;
     $('idol-board').href = data.board;
     setGroups(data.groups);
     state.ready = true;
@@ -315,38 +323,7 @@ async function load() {
     if (group) openGroup(group);
   } catch {
     $('idol-results').setAttribute('aria-busy', 'false');
-    $('idol-results').replaceChildren(emptyList('本地资料读取失败，请点「刷新团体」重试。', false));
-  } finally {
-    state.loading = false;
-  }
-}
-
-async function refresh() {
-  if (state.refreshing || state.loading) return;
-  if (!state.ready) await load();
-  if (!state.ready) return;
-  const city = state.city;
-  const scope = city === 'all' ? '全部城市' : cities[city];
-  const trigger = $('idol-refresh');
-  state.refreshing = true;
-  trigger.disabled = true;
-  trigger.classList.add('refreshing');
-  setNotice('正在核对' + scope + '已收录团体的微博资料…');
-  try {
-    const result = await post('/api/idols/refresh', { city });
-    setGroups(result.groups);
-    render();
-    setNotice(!result.read && !result.cached ? '当前没有可刷新的官博。'
-      : !result.read ? scope + '的官博暂时无法读取，继续显示本地阵容。'
-      : scope + '已读取 ' + result.read + ' 个官博，核实 ' + result.verified + ' 份成员名单'
-        + (result.cached ? '，' + result.cached + ' 个团体继续显示本地资料。' : '。'),
-    result.cached > 0);
-  } catch (error) {
-    setNotice(error.message, true);
-  } finally {
-    trigger.classList.remove('refreshing');
-    state.refreshing = false;
-    trigger.disabled = ![...state.groups.values()].some(inCity);
+    $('idol-results').replaceChildren(emptyList('本地资料读取失败，请重新打开页面。', false));
   }
 }
 
@@ -358,7 +335,7 @@ for (const [key, name] of cityChoices) {
   choice.addEventListener('click', () => {
     state.city = key;
     state.limit = pageSize;
-    if (!state.refreshing) setNotice('');
+    setNotice('');
     const url = new URL(location.href);
     if (key === 'all') url.searchParams.delete('city');
     else url.searchParams.set('city', key);
@@ -382,12 +359,11 @@ $('idol-search').addEventListener('input', (event) => {
   searchFrame = requestAnimationFrame(render);
 });
 $('idol-more-button').addEventListener('click', () => {
-  const next = state.limit;
+  const next = groupResults(terms())[state.limit]?.group.id;
   state.limit += pageSize;
   render();
-  $('idol-results').querySelectorAll('[data-open-group]')[next]?.focus();
+  if (next) $('idol-results').querySelector('[data-open-group="' + CSS.escape(next) + '"]')?.focus();
 });
-$('idol-refresh').addEventListener('click', refresh);
 $('idol-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener('close', () => {

@@ -1,6 +1,7 @@
 import { addDays, cities, formatTime, shortDate, showStartCityCodes, todayInChina, validDate, weekday, weekdays, weekBounds, weekendOf } from './dates.mjs';
 import { chekiUrl } from './cheki-data.mjs';
-import { $, api, button, element, hydrateIcons, iconElement, link, post } from './ui.mjs';
+import { dateField, showDatePicker } from './date-picker.mjs';
+import { $, api, button, confirmAction, element, hydrateIcons, iconElement, link, post, showFieldErrors } from './ui.mjs';
 
 const dialog = $('dialog');
 const dialogBody = $('dialog-body');
@@ -317,25 +318,37 @@ function showEditor(event, trigger, inHistory = false) {
   if (event) $('dialog-title').textContent = '编辑本地记录';
   else if (inHistory) $('dialog-title').textContent = '补录历史演出';
   const form = $('event-form');
+  showFieldErrors(form);
   const fields = form.elements;
   for (const [key, name] of Object.entries(cities)) fields.city.add(new Option(name, key));
   fields.city.value = event?.city || (state.city === 'all' ? 'shanghai' : state.city);
   const defaultDate = state.weekend === startOfCurrentWeekend() ? todayInChina() : weekBounds(state.weekend).first;
-  fields.date.value = event?.date || (inHistory ? '' : defaultDate);
+  const eventDate = dateField('活动日期', { value: event?.date || (inHistory ? '' : defaultDate), month: () => state.weekend.slice(0, 7) });
+  $('event-date-field').replaceWith(eventDate.node);
+  const editorField = (key) => key === 'date' ? eventDate : fields[key];
   for (const key of ['title', 'venue', 'address', 'doors', 'start', 'end', 'note']) fields[key].value = event?.[key] || '';
   if (event?.schedule?.length) fields.schedule.value = slotLines(event.schedule);
   fields.attended.checked = Boolean(inHistory || event?.attended);
-  fields.source.value = event?.sources?.find((source) => source.label === '活动公告')?.url || '';
-  const snapshot = () => JSON.stringify([...new FormData(form)].filter(([key]) => key !== 'posters'));
+  fields.source.value = event?.sources?.find((source) => source.label === '活动公告')?.url
+    || event?.sources?.find(({ label }) => ['秀动票务', '演出公告'].includes(label))?.url || '';
+  const dayList = $('event-days');
+  const extraDates = new WeakMap();
+  function extraDays() {
+    return [...dayList.children].map((row) => ({ ...Object.fromEntries([...row.querySelectorAll('[data-day-field]')]
+      .map((input) => [input.dataset.dayField, input.type === 'checkbox' ? input.checked : input.value])),
+    date: extraDates.get(row).value, ocr: row.dataset.ocr === 'true' }));
+  }
+  const snapshot = () => JSON.stringify([eventDate.value, [...new FormData(form)].filter(([key]) => key !== 'posters'), extraDays()]);
   const original = snapshot();
-  $('cancel-edit').onclick = () => {
-    if (!canCloseEditor()) return;
+  $('cancel-edit').onclick = async () => {
+    if (!await canCloseEditor() || !form.isConnected) return;
     if (event) showDetails(event, null, inHistory);
     else if (inHistory) location.assign('/me?view=attended');
     else dialog.close();
   };
 
   const submit = form.querySelector('[type="submit"]');
+  const addDay = $('add-event-day');
   const readLink = $('read-link');
   const aiRead = $('ai-ocr');
   const aiPreview = $('ai-ocr-preview');
@@ -353,10 +366,41 @@ function showEditor(event, trigger, inHistory = false) {
   let saving = false;
   let aiAvailable = false;
   let aiDraft;
+  function updateSaveLabel() {
+    const count = dayList.childElementCount;
+    submit.textContent = count ? '保存 ' + (count + 1) + ' 天活动' : '保存活动';
+  }
+  function appendDay(day) {
+    const row = $('editor-day').content.firstElementChild.cloneNode(true);
+    const dayDate = dateField('场次日期', { value: day.date, month: () => (eventDate.value || state.weekend).slice(0, 7) });
+    dayDate.trigger.disabled = busy;
+    extraDates.set(row, dayDate);
+    row.querySelector('[data-extra-date]').replaceWith(dayDate.node);
+    const known = day.knownSchedule || [];
+    const draft = day.draft || [];
+    const values = { ...day, schedule: known.length ? slotLines(known) : draft.join('\n') };
+    row.dataset.ocr = String(known.length ? day.knownOcr === true : draft.length > 0);
+    for (const input of row.querySelectorAll('[data-day-field]')) {
+      if (input.type !== 'checkbox') input.value = values[input.dataset.dayField] || '';
+    }
+    row.querySelector('[data-remove-day]').onclick = () => {
+      row.remove();
+      updateSaveLabel();
+      addDay.focus({ preventScroll: true });
+    };
+    dayList.append(row);
+    updateSaveLabel();
+    return dayDate;
+  }
+  addDay.onclick = () => {
+    const last = [eventDate.value, ...extraDays().map(({ date }) => date)].filter(validDate).sort().at(-1);
+    const date = last && addDays(last, 1);
+    appendDay({ date: validDate(date) ? date : '' }).trigger.focus();
+  };
   canCloseEditor = () => {
     if (saving) return false;
     const dirty = fields.posters.files.length || linkedImages.length || aiDraft || snapshot() !== original;
-    return !dirty || window.confirm('放弃未保存的活动内容？');
+    return !dirty || confirmAction({ title: '放弃活动修改？', message: '这次编辑的活动内容尚未保存。', confirmLabel: '放弃修改', danger: true });
   };
 
   function currentImages() {
@@ -385,8 +429,11 @@ function showEditor(event, trigger, inHistory = false) {
     busy = working;
     submit.disabled = working;
     readLink.disabled = working;
+    addDay.disabled = working;
     aiRead.disabled = working || !aiAvailable;
     fields.posters.disabled = working;
+    eventDate.trigger.disabled = working;
+    for (const row of dayList.children) extraDates.get(row).trigger.disabled = working;
   }
 
   function clearAiDraft() {
@@ -440,7 +487,7 @@ function showEditor(event, trigger, inHistory = false) {
   $('ai-ocr-apply').onclick = () => {
     if (!aiDraft) return;
     for (const key of Object.keys(fieldLabels)) {
-      if (aiDraft[key]) fields[key].value = aiDraft[key];
+      if (aiDraft[key]) editorField(key).value = aiDraft[key];
     }
     if (aiDraft.schedule.length) {
       fields.schedule.value = aiDraft.schedule.join('\n');
@@ -465,7 +512,8 @@ function showEditor(event, trigger, inHistory = false) {
       if (!form.isConnected) return;
       for (const key of ['title', 'city', 'date', 'venue', 'address', 'doors', 'start', 'end']) {
         const value = result.fields[key];
-        if (value && (!fields[key].value || (!event && ['city', 'date'].includes(key)))) fields[key].value = value;
+        const control = editorField(key);
+        if (value && (!control.value || (!event && ['city', 'date'].includes(key)))) control.value = value;
       }
       fields.source.value = result.fields.source || fields.source.value;
       linkedImages = result.images;
@@ -477,11 +525,17 @@ function showEditor(event, trigger, inHistory = false) {
         fields.schedule.value = result.draft.join('\n');
         scanned = true;
       }
+      const days = result.additional || [];
+      if (!event && days.length) {
+        const entered = new Set([eventDate.value, ...extraDays().map(({ date }) => date)]);
+        for (const day of days) if (!entered.has(day.date)) appendDay(day);
+      }
       rawText.textContent = result.ocrText;
       rawDetails.hidden = !result.ocrText;
       const imageInfo = result.imageCount && linkedImages.length < result.imageCount
         ? '已读取 ' + linkedImages.length + '/' + result.imageCount + ' 张海报。' : '';
-      ocrMessage.textContent = ['已读取，请核对日期和时间。', imageInfo, result.fields.timeHint].filter(Boolean).join(' ');
+      const message = !event && days.length ? '已读取两天日期，请分别核对场地和时间。' : '已读取，请核对日期和时间。';
+      ocrMessage.textContent = [message, imageInfo, result.fields.timeHint].filter(Boolean).join(' ');
     } catch (error) {
       ocrMessage.classList.add('error');
       ocrMessage.textContent = error.message;
@@ -535,7 +589,8 @@ function showEditor(event, trigger, inHistory = false) {
     rawDetails.hidden = false;
     for (const key of ['title', 'city', 'date', 'venue', 'address', 'doors', 'start']) {
       const value = successes.find((result) => result.suggested[key])?.suggested[key];
-      if (value && (!fields[key].value || (!event && ['city', 'date'].includes(key)))) fields[key].value = value;
+      const control = editorField(key);
+      if (value && (!control.value || (!event && ['city', 'date'].includes(key)))) control.value = value;
     }
     const schedules = [...new Set(successes.flatMap((result) => result.suggested.schedule))];
     if (!fields.schedule.value && schedules.length) {
@@ -547,6 +602,14 @@ function showEditor(event, trigger, inHistory = false) {
   form.addEventListener('submit', async (eventSubmit) => {
     eventSubmit.preventDefault();
     if (busy) return;
+    const missingDate = [eventDate, ...[...dayList.children].map((row) => extraDates.get(row))].find((field) => !field.value);
+    if (missingDate) {
+      saveMessage.classList.add('error');
+      saveMessage.textContent = missingDate === eventDate ? '请选择活动日期。' : '请选择追加场次的日期。';
+      missingDate.trigger.setAttribute('aria-invalid', 'true');
+      missingDate.trigger.focus();
+      return;
+    }
     saving = true;
     setBusy(true);
     saveMessage.classList.remove('error');
@@ -554,8 +617,10 @@ function showEditor(event, trigger, inHistory = false) {
     try {
       const values = Object.fromEntries(new FormData(form));
       delete values.posters;
+      values.date = eventDate.value;
       values.images = uploadedImages.map(({ path }) => path);
       values.linkedImages = linkedImages.map(({ path }) => path);
+      values.days = extraDays();
       values.ocr = scanned;
       values.attended = fields.attended.checked;
       if (event) values.id = event.id;
@@ -565,7 +630,8 @@ function showEditor(event, trigger, inHistory = false) {
       state.query = '';
       $('search').value = '';
       selectWeekend(weekendOf(result.event.date));
-      setNotice('已保存「' + result.event.title + '」。');
+      const count = result.events?.length || 1;
+      setNotice('已保存「' + result.event.title + '」' + (count > 1 ? '的 ' + count + ' 天活动' : '') + '。');
       if (form.isConnected) showDetails(result.event, null, inHistory);
     } catch (error) {
       saveMessage.classList.add('error');
@@ -654,32 +720,28 @@ for (const [key, name] of [['all', '全部城市'], ...Object.entries(cities)]) 
 $('previous').onclick = () => selectWeekend(addDays(state.weekend, -7));
 $('next').onclick = () => selectWeekend(addDays(state.weekend, 7));
 $('today').onclick = () => selectWeekend(startOfCurrentWeekend());
-const weekPicker = $('week-picker-dialog');
-const weekPickerForm = $('week-picker-form');
-$('week-picker').onclick = () => {
-  weekPickerForm.elements.date.value = state.weekend;
-  weekPicker.showModal();
-};
-$('week-picker-close').onclick = () => weekPicker.close();
-weekPickerForm.onsubmit = (event) => {
-  event.preventDefault();
-  const date = weekPickerForm.elements.date.value;
-  if (!validDate(date)) return;
-  selectWeekend(weekendOf(date));
-  weekPicker.close();
-};
+$('week-picker').onclick = () => showDatePicker({ title: '跳到指定日期', selected: state.weekend,
+  choose: (date) => selectWeekend(weekendOf(date)) });
 let searchFrame;
 $('search').addEventListener('input', (event) => {
   state.query = normalize(event.target.value);
   cancelAnimationFrame(searchFrame);
   searchFrame = requestAnimationFrame(render);
 });
-$('close').onclick = () => { if (!canCloseEditor || canCloseEditor()) dialog.close(); };
+async function closeDialog() {
+  const check = canCloseEditor;
+  if ((!check || await check()) && check === canCloseEditor) dialog.close();
+}
+$('close').onclick = closeDialog;
 $('sources').onclick = (event) => showSources(event.currentTarget);
 $('add').onclick = (event) => showEditor(null, event.currentTarget);
 $('refresh').onclick = () => refresh();
 dialog.addEventListener('click', (event) => { if (event.target === dialog && !canCloseEditor) dialog.close(); });
-dialog.addEventListener('cancel', (event) => { if (canCloseEditor && !canCloseEditor()) event.preventDefault(); });
+dialog.addEventListener('cancel', (event) => {
+  if (!canCloseEditor) return;
+  event.preventDefault();
+  void closeDialog();
+});
 dialog.addEventListener('close', () => {
   canCloseEditor = undefined;
   if (requestedEvent || addHistory) {

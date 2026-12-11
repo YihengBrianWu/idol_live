@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { stat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { categories, summarize } from '../dist/cheki-data.mjs';
+import { categories, chekiNoteLimit, defaultChekiType, defaultChekiTypeName, summarize } from '../dist/cheki-data.mjs';
 import { validDate } from '../dist/dates.mjs';
 
 export const chekiPhotoPath = /^\/cheki-photos\/([a-f0-9]{32}\.(?:jpg|png|webp))$/;
@@ -15,7 +15,25 @@ const fail = (status, message) => { throw Object.assign(new Error(message), { st
 const integer = (value) => Number.isSafeInteger(value) && value >= 0;
 const nameKey = (value) => value.normalize('NFKC').toLowerCase();
 
-export const newCheki = () => ({ revision: 0, targets: [], types: [], records: [] });
+const standardType = { id: 'cheki-3-inch', name: defaultChekiTypeName };
+export const newCheki = () => ({ revision: 0, targets: [], types: [{ ...standardType }], records: [] });
+
+export function applyChekiTypeDefaults(db) {
+  let standard = defaultChekiType(db.types);
+  let changed = !standard || standard.name !== defaultChekiTypeName;
+  if (!standard) {
+    const id = db.types.some((type) => type.id === standardType.id) ? randomUUID() : standardType.id;
+    standard = { ...standardType, id };
+    db.types.unshift(standard);
+  }
+  standard.name = defaultChekiTypeName;
+  for (const record of db.records) {
+    if (record.typeId) continue;
+    record.typeId = standard.id;
+    changed = true;
+  }
+  return changed;
+}
 
 export function chekiTargets(db, directory) {
   const targets = indexById(directory);
@@ -68,6 +86,7 @@ function recordData(input, targets, types) {
   let activity = null;
   const activityName = text(input.activity?.name, 160);
   if (activityName) activity = { id: isKey(input.activity?.id) ? input.activity.id : null, name: activityName };
+  const note = text(input.note, chekiNoteLimit);
   const photos = new Map();
   if (input.photos != null && !Array.isArray(input.photos)) fail(400, '照片列表无效。');
   for (const photo of input.photos || []) {
@@ -79,7 +98,7 @@ function recordData(input, targets, types) {
     photos.set(path, { path, thumbnail });
   }
   return { id: input.id, date: input.date, kind: input.kind, targetId, participantIds, typeId, quantity: input.quantity,
-    priceMode, unitPrice, amount, activity, photos: [...photos.values()] };
+    priceMode, unitPrice, amount, activity, photos: [...photos.values()], ...(note ? { note } : {}) };
 }
 
 export function chekiFiles(records) {
@@ -99,6 +118,7 @@ export async function saveChekiRecords(db, input, { directory, events, photos })
   }
   const targets = chekiTargets(db, directory);
   const types = indexById(db.types);
+  const defaultId = defaultChekiType(db.types).id;
   const current = indexById(db.records);
   const eventsById = indexById(events);
   const affected = new Map();
@@ -106,7 +126,10 @@ export async function saveChekiRecords(db, input, { directory, events, photos })
   let changed = false;
   for (const inputRow of entries) {
     const existing = current.get(inputRow?.id);
-    const row = recordData(inputRow && { ...inputRow, photos: inputRow.photos ?? existing?.photos }, targets, types);
+    const selection = inputRow?.typeId === undefined ? existing?.typeId : inputRow.typeId;
+    const typeId = !selection || selection === defaultChekiTypeName ? defaultId : selection;
+    const note = inputRow?.note === undefined ? existing?.note : inputRow.note;
+    const row = recordData(inputRow && { ...inputRow, typeId, note, photos: inputRow.photos ?? existing?.photos }, targets, types);
     if (affected.has(row.id)) fail(400, '同一笔记录不能在批量表单内重复。');
     if (row.activity?.id) {
       const event = eventsById.get(row.activity.id);
@@ -175,6 +198,8 @@ export function saveChekiTarget(db, directory, input) {
 
 export function saveChekiType(db, { id, name, remove }) {
   const types = indexById(db.types);
+  const defaultId = defaultChekiType(db.types).id;
+  if (id === defaultId) fail(400, '3寸是默认类型。');
   if (id && !types.has(id)) {
     if (remove === true) return null;
     fail(404, '未找到这个自定义类型。');
@@ -184,7 +209,7 @@ export function saveChekiType(db, { id, name, remove }) {
     types.delete(id);
     for (const record of db.records) {
       if (record.typeId !== id) continue;
-      record.typeId = null;
+      record.typeId = defaultId;
       record.version++;
     }
     db.types = [...types.values()];
@@ -192,7 +217,9 @@ export function saveChekiType(db, { id, name, remove }) {
     return null;
   }
   const type = typeData({ id: id || randomUUID(), name });
-  if (db.types.some((entry) => entry.id !== id && nameKey(entry.name) === nameKey(type.name))) fail(409, '已有同名的类型。');
+  if (defaultChekiType([type]) || db.types.some((entry) => entry.id !== id && nameKey(entry.name) === nameKey(type.name))) {
+    fail(409, '已有同名的类型。');
+  }
   types.set(type.id, type);
   db.types = [...types.values()];
   db.revision++;
@@ -225,7 +252,9 @@ export function readChekiBackup(manifest) {
   if (targetIndex.size !== targets.length || typeIndex.size !== types.length || indexById(records).size !== records.length) {
     fail(422, '备份内的对象、类型或记录编号重复。');
   }
-  return { revision: 0, targets, types, records };
+  const restored = { revision: 0, targets, types, records };
+  applyChekiTypeDefaults(restored);
+  return restored;
 }
 
 export const chekiBackupSummary = (db) => ({ ...summarize(db.records), targets: db.targets.length, types: db.types.length });
@@ -233,14 +262,14 @@ export const chekiBackupSummary = (db) => ({ ...summarize(db.records), targets: 
 export function chekiCsv(db, targets, events) {
   const activeEvents = indexById(events);
   const types = indexById(db.types);
-  const rows = [['日期', '记录分类', '对象类别', '归属对象', '参与偶像', '类型', '张数', '计入常规切数', '实付金额', '币种', '活动']];
+  const rows = [['日期', '记录分类', '对象类别', '归属对象', '参与偶像', '类型', '张数', '计入常规切数', '实付金额', '币种', '活动', '备注']];
   for (const record of db.records.filter(({ deleted }) => !deleted).sort((left, right) => right.date.localeCompare(left.date))) {
     const special = record.kind === 'special';
     const activity = activeEvents.get(record.activity?.id)?.title || record.activity?.name || '';
     rows.push([record.date, categories[record.kind], special ? '特殊' : record.kind === 'personal' ? '个人' : '团体',
       targets.get(record.targetId)?.name || '', record.participantIds.map((id) => targets.get(id)?.name || '').join(' / '),
       types.get(record.typeId)?.name || '', record.quantity, special ? '否' : '是',
-      record.amount == null ? '' : String(record.amount / 100), 'CNY', activity]);
+      record.amount == null ? '' : String(record.amount / 100), 'CNY', activity, record.note || '']);
   }
   const csvField = (value) => '"' + String(value).replace(/^(\s*)([=+@-])/, "'$1$2").replaceAll('"', '""') + '"';
   return '\uFEFF' + rows.map((row) => row.map(csvField).join(',')).join('\r\n') + '\r\n';

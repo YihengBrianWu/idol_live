@@ -8,16 +8,16 @@ import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { cities, todayInChina, validDate, validTime, weekday, weekendOf } from './dist/dates.mjs';
+import { addDays, cities, todayInChina, validDate, validTime, weekday, weekendOf } from './dist/dates.mjs';
 import { chekiTargetId } from './dist/cheki-data.mjs';
-import { imageExtension, posterSuggestions, readPoster, scheduleFromText } from './scripts/ocr.mjs';
+import { imageExtension, posterCoversNextDay, posterSuggestions, readPoster, scheduleFromText } from './scripts/ocr.mjs';
 import { collectHistory, collectWeek, firstBoard, isIdolSource, readEventLink, resolveWeiboPost, sameEvent, stageKind, uniqueSources } from './scripts/sources.mjs';
 import { confirmedActs, hasFemaleBill, hasMaleIdols } from './scripts/lineup.mjs';
-import { findBoardHandle, idolPostDraft, makeMember, readIdolGroup, readIdolGuide } from './scripts/idols.mjs';
+import { idolPostDraft, makeMember } from './scripts/idols.mjs';
 import { combinePictures, readWeiboAnnouncement, readWeiboPinned, weiboImageKey } from './scripts/weibo.mjs';
 import { publicGalleryNetwork } from './scripts/http-proxy.mjs';
 import { readAiOcrKey, recognizePosterWithAi } from './scripts/ai-ocr.mjs';
-import { changeChekiDeletion, chekiCsv, chekiPhotoPath, chekiTargets, newCheki, removeChekiEvent, saveChekiRecords,
+import { applyChekiTypeDefaults, changeChekiDeletion, chekiCsv, chekiPhotoPath, chekiTargets, newCheki, removeChekiEvent, saveChekiRecords,
   saveChekiTarget, saveChekiType } from './scripts/cheki.mjs';
 import { chekiArchives } from './scripts/cheki-backup.mjs';
 
@@ -61,7 +61,6 @@ try {
 let writes = Promise.resolve();
 let scan = Promise.resolve();
 const refreshes = new Map();
-const idolRefreshes = new Map();
 const weiboGalleries = new Map();
 
 function mutate(change) {
@@ -77,6 +76,8 @@ function mutate(change) {
   writes = pending.catch(() => {});
   return pending;
 }
+
+if (applyChekiTypeDefaults(local.cheki)) await mutate(() => {});
 
 function isManualEvent(id, saved) {
   return Object.hasOwn(saved.edits, id) && !curated.has(id) && !Object.hasOwn(saved.collected, id);
@@ -357,25 +358,37 @@ function optionalLink(value) {
   return new URL(value).href;
 }
 
-async function saveEvent(input) {
-  const title = clean(input.title, 160);
-  const city = input.city;
-  const date = input.date;
-  if (!title || !validDate(date) || !Object.hasOwn(cities, city)) throw httpError(400, '请填写活动名称、城市和有效日期。');
-  const source = optionalLink(clean(input.source, 500));
-  const images = input.images ?? [];
-  if (!Array.isArray(images) || images.length > 3) throw httpError(400, '最多保存 3 张海报。');
+function eventDay(input, title, note) {
+  if (!input || !validDate(input.date)) throw httpError(400, '请为每一天填写有效的日期。');
   const text = clean(input.schedule, 9000);
   let schedule;
   try { schedule = scheduleFromText(text, true); }
   catch (error) { throw httpError(400, error.message); }
-  if (hasMaleIdols({ title, schedule, note: typeof input.note === 'string' ? input.note : '' })) {
+  if (hasMaleIdols({ title, schedule, note })) {
     throw httpError(422, '这场有男地偶出演。此日历收录女地偶活动。');
   }
   for (const field of ['doors', 'start', 'end']) {
     if (input[field] && !validTime(input[field])) throw httpError(400, '请填写有效的入场、开演和结束时间。');
   }
-  if (input.attended && date > todayInChina()) throw httpError(400, '活动当天可以标记出席。');
+  if (input.attended && input.date > todayInChina()) throw httpError(400, '活动当天可以标记出席。');
+  return { date: input.date, venue: clean(input.venue, 160), address: clean(input.address, 220),
+    doors: input.doors || '', start: input.start || '', end: input.end || '', schedule,
+    ocr: input.ocr === true, attended: input.attended };
+}
+
+async function saveEvent(input) {
+  const title = clean(input.title, 160);
+  const city = input.city;
+  if (!title || !validDate(input.date) || !Object.hasOwn(cities, city)) throw httpError(400, '请填写活动名称、城市和有效日期。');
+  const source = optionalLink(clean(input.source, 500));
+  const images = input.images ?? [];
+  if (!Array.isArray(images) || images.length > 3) throw httpError(400, '最多保存 3 张海报。');
+  const extraDays = input.days ?? [];
+  if (!Array.isArray(extraDays)) throw httpError(400, '请填写有效的场次。');
+  const writtenNote = typeof input.note === 'string' ? input.note : '';
+  const note = clean(writtenNote, 600);
+  const days = [input, ...extraDays].map((day) => eventDay(day, title, writtenNote));
+  if (new Set(days.map(({ date }) => date)).size !== days.length) throw httpError(400, '同一活动的日期不能重复。');
   const labels = images.map((_, index) => index ? '海报 ' + (index + 1) : '上传海报');
   const attached = await Promise.all(images.map(async (image, index) => {
     const label = labels[index];
@@ -391,35 +404,52 @@ async function saveEvent(input) {
     }
   }
   const previews = await Promise.all(attached.map((image) => photoPreview(image)));
-  const id = await mutate((updated) => {
+  const ids = await mutate((updated) => {
     const known = currentRecords(updated);
-    const candidate = { city, date, title, sources: source ? [{ url: source }] : [] };
-    const current = input.id ? known.find((event) => event.id === input.id)
-      : [...known, ...deletedEventRecords(updated)].find((event) => sameEvent(event, candidate));
-    if (input.id && !current) throw httpError(404, '没有找到这条活动。');
-    const id = current?.id || newId({ title, city, date });
-    const { attended, planned, ...previous } = current || {};
-    const allImages = [...previews, ...(current?.images || [])];
-    const distinctImages = allImages.filter((image, index) => allImages.findIndex(({ path }) => path === image.path) === index);
-    const originalSources = (current?.sources || []).filter((item) => item.label !== '活动公告');
-    updated.edits[id] = {
-      ...previous, id, city, date, title, femaleBill: true, kind: previous.kind || stageKind(title),
-      venue: clean(input.venue, 160), address: clean(input.address, 220),
-      doors: input.doors || '', start: input.start || '', end: input.end || '', timeHint: '',
-      schedule, draftSchedule: [], note: clean(input.note, 600), images: distinctImages,
-      ocr: Boolean(schedule.length && (input.ocr === true || previous.ocr === true)),
-      sources: uniqueSources([...(source ? [{ label: '活动公告', url: source }] : []), ...originalSources]),
-    };
-    delete updated.deletedEvents[id];
-    if (input.attended === true) {
-      updated.attended[id] = todayInChina();
-      delete updated.planned[id];
+    const existing = [...known, ...deletedEventRecords(updated)];
+    const editing = input.id && known.find((event) => event.id === input.id);
+    if (input.id && !editing) throw httpError(404, '没有找到这条活动。');
+    const announcement = source ? [{ label: '活动公告', url: source }] : [];
+    const matched = (date) => existing.find((event) => event.id !== editing?.id
+      && sameEvent(event, { city, date, title, sources: announcement }));
+    if (editing && editing.date !== days[0].date) {
+      const overlap = matched(days[0].date);
+      if (overlap && overlap.id !== editing.id) throw httpError(409, '这一天已有同一活动，请打开当天的记录编辑。');
     }
-    else if (input.attended === false && input.id) delete updated.attended[id];
-    return id;
+    const primary = editing || matched(days[0].date);
+    const sharedImages = previews.length ? previews : primary?.images || [];
+    const usedIds = new Set(existing.map(({ id }) => id));
+    return days.map(({ date, attended, ocr, ...day }, index) => {
+      const current = index ? matched(date) : primary;
+      const candidate = newId({ title, city, date });
+      const id = current?.id || (usedIds.has(candidate) ? 'activity-' + randomUUID() : candidate);
+      usedIds.add(id);
+      const { attended: wasAttended, planned, ...previous } = current || {};
+      const fillExisting = days.length > 1 && !(index === 0 && editing);
+      if (fillExisting) {
+        for (const key of ['venue', 'address', 'doors', 'start', 'end']) day[key] ||= previous[key] || '';
+        if (!day.schedule.length) day.schedule = previous.schedule || [];
+      }
+      const allImages = [...(index ? sharedImages : previews), ...(current?.images || [])];
+      const distinctImages = allImages.filter((image, position) => allImages.findIndex(({ path }) => path === image.path) === position);
+      const originalSources = (current?.sources || []).filter((item) => item.label !== '活动公告');
+      updated.edits[id] = {
+        ...previous, ...day, id, city, date, title, femaleBill: true, kind: previous.kind || stageKind(title),
+        timeHint: '', draftSchedule: [], note: fillExisting ? note || previous.note || '' : note,
+        images: distinctImages, ocr: Boolean(day.schedule.length && (ocr || previous.ocr === true)),
+        sources: uniqueSources([...announcement, ...originalSources]),
+      };
+      delete updated.deletedEvents[id];
+      if (attended === true) {
+        updated.attended[id] = todayInChina();
+        delete updated.planned[id];
+      } else if (!index && attended === false && editing) delete updated.attended[id];
+      return id;
+    });
   });
   const payload = catalog();
-  return { event: payload.events.find((event) => event.id === id), catalog: payload };
+  const events = ids.map((id) => payload.events.find((event) => event.id === id));
+  return { event: events[0], events, catalog: payload };
 }
 
 async function deleteManualEvent({ id, deleted }) {
@@ -438,44 +468,86 @@ async function deleteManualEvent({ id, deleted }) {
 async function lookup(input) {
   const source = optionalLink(clean(input.url, 500));
   if (!source) throw httpError(400, '先粘贴活动详情链接。');
+  const network = new URL(source).hostname.endsWith('showstart.com') ? null : await publicGalleryNetwork();
+  const readPost = network ? async (id, deadline) => {
+    const options = { gallery: true, timeout: 8000 };
+    try {
+      return await readWeiboAnnouncement(id, deadline, { ...options, transport: network.fetch });
+    } catch (error) {
+      if (network.fetch === fetch) throw error;
+      return readWeiboAnnouncement(id, deadline, options);
+    }
+  } : undefined;
   let result;
-  try { result = await readEventLink(source, posterSuggestions); }
-  catch (error) {
+  let images;
+  try {
+    result = await readEventLink(source, posterSuggestions, AbortSignal.timeout(18000), readPost);
+    if (hasMaleIdols(result)) throw httpError(422, '这场有男地偶出演。此日历收录女地偶活动。');
+    const transport = new URL(result.source).hostname === 'weibo.com' ? network?.fetch || fetch : fetch;
+    images = (await Promise.all((result.imageUrls || []).map(async (url, index) => {
+      const saved = await cachePoster(url, index, transport === fetch ? undefined : AbortSignal.timeout(15000), transport);
+      return saved || (transport !== fetch ? cachePoster(url, index, AbortSignal.timeout(7000)) : null);
+    }))).filter(Boolean);
+  } catch (error) {
     const message = error.message === '来源暂时不可用' || error.name === 'TimeoutError' || error.message === 'fetch failed'
       ? '活动详情暂时无法打开。可以稍后再试，或手动填写。' : error.message;
     throw httpError(422, message);
+  } finally {
+    network?.close();
   }
-  if (hasMaleIdols(result)) throw httpError(422, '这场有男地偶出演。此日历收录女地偶活动。');
-  const { imageUrls, schedule, billText, ...fields } = result;
-  const images = (await Promise.all((imageUrls || []).map((url, index) => cachePoster(url, index)))).filter(Boolean);
-  const rawTexts = [];
-  const draft = [];
+  const { imageUrls, schedule, billText, twoDayTicket, listedStart, listedEnd, ...fields } = result;
+  const scans = [];
   if (process.platform === 'darwin') {
     for (const image of images.slice(0, 2)) {
       try {
         const text = await queueOcr(await ocrImageFile(image.path));
         if (!text) continue;
-        rawTexts.push(text);
         const suggested = posterSuggestions(text);
-        for (const field of ['title', 'date', 'city', 'venue', 'address', 'doors', 'start']) fields[field] ||= suggested[field];
-        draft.push(...suggested.schedule);
+        scans.push({ text, suggested });
+        for (const field of ['title', 'date', 'city', 'venue', 'address']) fields[field] ||= suggested[field];
       } catch { /* source details remain usable if its poster cannot be read */ }
     }
   }
+  const rawTexts = scans.map(({ text }) => text);
   if (hasMaleIdols({ ...result, billText: [billText, ...rawTexts].filter(Boolean).join('\n') })) {
     throw httpError(422, '这场有男地偶出演。此日历收录女地偶活动。');
   }
-  const existing = catalog().events.find((event) => fields.date && fields.city && fields.title
-    && sameEvent(event, { ...fields, sources: [{ url: fields.source }] }));
+  const records = catalog().events;
+  const matchesDay = (date) => records.find((event) => date && fields.city && fields.title
+    && sameEvent(event, { ...fields, date, sources: [{ url: fields.source }] }));
+  const existing = matchesDay(fields.date);
+  const nextDate = twoDayTicket && rawTexts.some((text) => posterCoversNextDay(text, fields.date))
+    ? addDays(fields.date, 1) : '';
+  const forDay = (date) => scans.filter(({ text, suggested }) => suggested.date === date && !posterCoversNextDay(text, fields.date));
+  const currentScans = nextDate ? forDay(fields.date) : scans;
+  for (const field of ['doors', 'start']) fields[field] ||= currentScans.find(({ suggested }) => suggested[field])?.suggested[field];
+  if (nextDate) {
+    fields.start ||= listedStart;
+    fields.end ||= listedEnd;
+    if (fields.start) fields.timeHint = '';
+  }
+  const additional = [];
+  if (nextDate) {
+    const day = { date: nextDate };
+    const known = matchesDay(nextDate);
+    const nextScans = forDay(nextDate);
+    for (const key of ['venue', 'address', 'doors', 'start', 'end']) {
+      day[key] = known?.[key] || nextScans.find(({ suggested }) => suggested[key])?.suggested[key] || '';
+    }
+    day.knownSchedule = known?.schedule || [];
+    day.knownOcr = known?.ocr === true;
+    day.draft = [...new Set(nextScans.flatMap(({ suggested }) => suggested.schedule))];
+    additional.push(day);
+  }
   if (existing?.ocr && existing.schedule?.length) {
     for (const field of ['title', 'date', 'city', 'venue', 'address', 'doors', 'start', 'end']) {
       fields[field] = existing[field] || fields[field];
     }
   }
   return {
-    fields, images: await Promise.all(images.map((image) => photoPreview(image))), imageCount: imageUrls?.length || 0,
+    fields, additional, images: await Promise.all(images.map((image) => photoPreview(image))), imageCount: imageUrls?.length || 0,
     ocrText: rawTexts.join('\n\n'), knownSchedule: existing?.schedule || [],
-    draft: [...new Set(draft)], knownOcr: existing?.ocr === true,
+    draft: [...new Set(currentScans.flatMap(({ suggested }) => suggested.schedule))], knownOcr: existing?.ocr === true,
   };
 }
 
@@ -985,60 +1057,6 @@ async function saveIdolEdit({ kind, groupId, memberId, fields: input, image, pho
   });
 }
 
-async function checkIdols(city) {
-  const groups = idolGroups().filter((group) => knownGroups.has(group.id) && (city === 'all' || group.city === city))
-    .map(({ id }) => sourcedIdolGroup(id));
-  if (!groups.length) return { groups: publicIdolGroups(), read: 0, verified: 0, cached: 0 };
-  const deadline = AbortSignal.timeout(12000);
-  const posts = new Map();
-  const readPost = (id) => {
-    if (!posts.has(id)) posts.set(id, readWeiboAnnouncement(id, deadline));
-    return posts.get(id);
-  };
-  const guide = readIdolGuide(readPost).catch(() => null);
-  const read = [];
-  let next = 0;
-  async function checkNext() {
-    while (next < groups.length && !deadline.aborted) {
-      const existing = groups[next++];
-      try {
-        const { group, verified } = await readIdolGroup(existing, deadline, readPost);
-        if (!group.cover && group.coverUrl) {
-          group.cover = (await cachePoster(group.coverUrl, 0, deadline))?.path || '';
-          if (group.cover) group.coverStyle = 'logo';
-        }
-        group.checkedAt = new Date().toISOString();
-        read.push({ group, verified });
-      }
-      catch { /* the last available snapshot remains in the directory */ }
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(groups.length, 12) }, checkNext));
-  const index = await guide;
-  if (read.length) {
-    await mutate((updated) => {
-      for (const { group } of read) {
-        if (!idolGroup(group.id, updated)) continue;
-        const handle = findBoardHandle(group, index);
-        if (handle) group.boardHandle = handle;
-        if (group.checkedAt >= (updated.idolGroups[group.id]?.checkedAt || '')) {
-          updated.idolGroups[group.id] = group;
-        }
-      }
-    });
-  }
-  return { groups: publicIdolGroups(), read: read.length,
-    verified: read.filter((result) => result.verified).length, cached: groups.length - read.length };
-}
-
-function refreshIdols(city) {
-  if (!idolRefreshes.has(city)) {
-    const pending = checkIdols(city).finally(() => idolRefreshes.delete(city));
-    idolRefreshes.set(city, pending);
-  }
-  return idolRefreshes.get(city);
-}
-
 function chekiDirectory(saved = local) {
   const directory = new Map();
   const preferences = saved.idolPreferences;
@@ -1065,7 +1083,7 @@ function chekiEvents(saved = local) {
 function chekiData(extra = {}) {
   const { types, records } = local.cheki;
   return { targets: [...chekiTargets(local.cheki, chekiDirectory()).values()], types,
-    records: records.filter(({ deleted }) => !deleted), events: chekiEvents(), ...extra };
+    records: records.filter(({ deleted }) => !deleted), events: chekiEvents(), supportsNotes: true, ...extra };
 }
 
 const archives = chekiArchives({
@@ -1174,11 +1192,6 @@ const server = createServer(async (request, response) => {
     }
     if (request.method === 'POST' && pathname === '/api/trash/purge') {
       return reply(response, 200, await purgeTrash(await readJson(request)));
-    }
-    if (request.method === 'POST' && pathname === '/api/idols/refresh') {
-      const { city } = await readJson(request);
-      if (!['all', ...Object.keys(cities)].includes(city)) throw httpError(400, '请选择要刷新的城市。');
-      return reply(response, 200, await refreshIdols(city));
     }
     if (request.method === 'POST' && pathname === '/api/idols/preferences') {
       return reply(response, 200, await saveIdolPreference(await readJson(request)));

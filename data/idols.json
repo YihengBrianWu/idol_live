@@ -437,9 +437,9 @@
           "color": "水色",
           "emoji": "",
           "official": "https://weibo.com/u/8014185551",
-          "portraitSource": "",
-          "portrait": "",
-          "portraitFull": ""
+          "portraitSource": "https://weibo.com/2/detail/5362274955169999",
+          "portrait": "/assets/idols/1746a7a7ba0919a4a82e62caf54083d1.webp",
+          "portraitFull": "/assets/idols/2a2e4f561a633443e4134643ae904222.webp"
         },
         {
           "id": "member-9d5251069509f8fa",
@@ -450,9 +450,9 @@
           "color": "绿色",
           "emoji": "",
           "official": "https://weibo.com/n/%E5%A6%99Miao-StarRise",
-          "portraitSource": "",
-          "portrait": "",
-          "portraitFull": ""
+          "portraitSource": "https://weibo.com/2/detail/5362274019575655",
+          "portrait": "/assets/idols/8915a0bf0a283b56d858c7a96b11676f.webp",
+          "portraitFull": "/assets/idols/58233cdeb6711163fca72e4b0253a88b.webp"
         },
         {
           "id": "member-2580e2d80df3247f",
@@ -463,9 +463,9 @@
           "color": "白色",
           "emoji": "",
           "official": "https://weibo.com/n/%E5%B0%8F%E5%BC%A5Mikari-StarRise",
-          "portraitSource": "",
-          "portrait": "",
-          "portraitFull": ""
+          "portraitSource": "https://weibo.com/2/detail/5362282940864362",
+          "portrait": "/assets/idols/51184afa3453f425f3f2b4b78d86242d.webp",
+          "portraitFull": "/assets/idols/94869d70c82776d9b32de8d416091b34.webp"
         },
         {
           "id": "member-0362bd615c428f3c",
@@ -476,9 +476,9 @@
           "color": "黄色",
           "emoji": "",
           "official": "https://weibo.com/n/%E5%B0%8F%E8%B0%85Akari-StarRise",
-          "portraitSource": "",
-          "portrait": "",
-          "portraitFull": ""
+          "portraitSource": "https://weibo.com/2/detail/5362283186227021",
+          "portrait": "/assets/idols/91e3bca591ea7f9260ea4789b8bb7981.webp",
+          "portraitFull": "/assets/idols/f9f2bccfde30b8642a5ac45aa1b506d9.webp"
         },
         {
           "id": "member-53f1f4bc9db1046e",
@@ -489,9 +489,9 @@
           "color": "紫色",
           "emoji": "",
           "official": "https://weibo.com/n/%E6%99%B4%E6%A0%97Amakuri-StarRise",
-          "portraitSource": "",
-          "portrait": "",
-          "portraitFull": ""
+          "portraitSource": "https://weibo.com/2/detail/5362276223945250",
+          "portrait": "/assets/idols/53f55c4043a61eae2230b6eb282c5361.webp",
+          "portraitFull": "/assets/idols/b0f2169af1246e4c80d8840e128a59b8.webp"
         },
         {
           "id": "member-67f84743ab309e2e",
@@ -502,9 +502,232 @@
           "color": "粉色",
           "emoji": "",
           "official": "https://weibo.com/n/%E8%8A%9D%E8%8A%9DNonoko-StarRise",
-          "portraitSource": "",
-          "portrait": "",
-          "portraitFull": ""
+          "portraitSource": "https://weibo.com/2/detail/5362275055567587",
+          "portrait": "/assets/idols/553d9175a857b0bbc392d5d9638447cb.webp",
+          "portraitFull": "/assets/idols/f7408d5598a436e2586951d39b3aa676.webp"
+        }
+      ]
+    },
+    {
+      "id": "local-3b974dd7-d171-4d22-b2ea-811de62390ee",
+      "name": "青空日记Serenitas",
+      "city": "shanghai",
+      "aliases": [],
+      "rosterSource": "official",
+      "coverStyle": "group-photo",
+      "official": "https://weibo.com/n/%E9%9D%92%E7%A9%BA%E6%97%A5%E8%AE%B0Serenitas",
+      "url": "https://weibo.com/2/detail/5335535881292278",
+      "coverSource": "https://weibo.com/2/detail/5335535881292278",
+      "cover": "/assets/idols/5d74a4835fc6bb20d0f440b19b0238eb.webp",
+      "coverFull": "/assets/idols/1b0f6230313584ab067e3dfd30d2ca67.webp",
+      "members": [
+        {
+          "id": "member-1be6fabdc5c41f20",
+          "name": "青空日记-纸盒",
+          "aliases": [],
+          "color": "黄色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E9%9D%92%E7%A9%BA%E6%97%A5%E8%AE%B0-%E7%BA%B8%E7%9B%92",
+          "portraitSource": "https://weibo.com/2/detail/5335535881292278",
+          "portrait": "/assets/idols/cc7ddfa73b1abc0c949a454c7e1094e4.webp",
+          "portraitFull": "/assets/idols/b8fec719e1807de600dfa693887dd5c8.webp"
+        },
+        {
+          "id": "member-2539ffcb11336f21",
+          "name": "青空日记-沾沾",
+          "aliases": [],
+          "color": "白色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E9%9D%92%E7%A9%BA%E6%97%A5%E8%AE%B0-%E6%B2%BE%E6%B2%BE",
+          "portraitSource": "https://weibo.com/2/detail/5335535881292278",
+          "portrait": "/assets/idols/51e90317638b0a5205f8392e4fbfca74.webp",
+          "portraitFull": "/assets/idols/619f477955f95f8e3621a9d91c201804.webp"
+        },
+        {
+          "id": "member-10e2fd7bf17a9225",
+          "name": "青空日记-饺神",
+          "aliases": [],
+          "color": "紫色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E9%9D%92%E7%A9%BA%E6%97%A5%E8%AE%B0-%E9%A5%BA%E7%A5%9E",
+          "portraitSource": "https://weibo.com/2/detail/5335535881292278",
+          "portrait": "/assets/idols/a6fdb15b6d9378d8f66964b9aa444b8d.webp",
+          "portraitFull": "/assets/idols/23bafce33422ee0db4981b64c182292c.webp"
+        },
+        {
+          "id": "member-27b775563b5a3926",
+          "name": "青空日记-Sora",
+          "aliases": [],
+          "color": "红色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E9%9D%92%E7%A9%BA%E6%97%A5%E8%AE%B0-Sora",
+          "portraitSource": "https://weibo.com/2/detail/5335535881292278",
+          "portrait": "/assets/idols/26e2eba60225577c2b730021d5975c0d.webp",
+          "portraitFull": "/assets/idols/04e759d49ed755e318b293b7f3debce3.webp"
+        },
+        {
+          "id": "member-c165eeb23af64cca",
+          "name": "青空日记-玖九",
+          "aliases": [],
+          "color": "水色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E9%9D%92%E7%A9%BA%E6%97%A5%E8%AE%B0-%E7%8E%96%E4%B9%9D",
+          "portraitSource": "https://weibo.com/2/detail/5335535881292278",
+          "portrait": "/assets/idols/cb7f8a2fe29b46c1d8a19e96e4da6c9e.webp",
+          "portraitFull": "/assets/idols/e3e9f5cf009e3ef9222e0dfd6887a6b9.webp"
+        },
+        {
+          "id": "member-7307963a5ad45f78",
+          "name": "青空日记-咩咩",
+          "aliases": [],
+          "color": "粉色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E9%9D%92%E7%A9%BA%E6%97%A5%E8%AE%B0-%E5%92%A9%E5%92%A9",
+          "portraitSource": "https://weibo.com/2/detail/5335535881292278",
+          "portrait": "/assets/idols/125a90c10123cb355814e47e54996615.webp",
+          "portraitFull": "/assets/idols/06542e664d52153781867850db5b3204.webp"
+        },
+        {
+          "id": "member-ef484f8592ed3187",
+          "name": "青空日记-小肉",
+          "aliases": [],
+          "color": "橙色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E9%9D%92%E7%A9%BA%E6%97%A5%E8%AE%B0-%E5%B0%8F%E8%82%89",
+          "portraitSource": "https://weibo.com/2/detail/5335535881292278",
+          "portrait": "/assets/idols/05e851b8a8eaba534cc35bc7108e976f.webp",
+          "portraitFull": "/assets/idols/0bd6353ba4e41cb94aabec8603a6269d.webp"
+        },
+        {
+          "id": "member-7a24c3aec32d04e2",
+          "name": "栗子烧Ritsu",
+          "aliases": [],
+          "color": "",
+          "emoji": "",
+          "role": "长期飞行",
+          "official": "https://weibo.com/u/6097002110",
+          "portraitSource": "https://weibo.com/2/detail/5343890840226417",
+          "portrait": "/assets/idols/01cc6d3aabf699007d5ca5d9f36aa944.webp",
+          "portraitFull": "/assets/idols/eb49db37074a7620e4fcb870eada4f4f.webp"
+        }
+      ]
+    },
+    {
+      "id": "local-a9e36304-cb75-4b18-b557-3b228980ba07",
+      "name": "StarWinK",
+      "city": "shanghai",
+      "aliases": [],
+      "rosterSource": "official",
+      "coverStyle": "group-photo",
+      "official": "https://weibo.com/n/StarWinK",
+      "url": "https://weibo.com/2/detail/5346763419683609",
+      "coverSource": "https://weibo.com/2/detail/5346763419683609",
+      "cover": "/assets/idols/57d5951d3d418509df9b4deba02ab1ef.webp",
+      "coverFull": "/assets/idols/65cfc31d4d7461030f4a20db04276f98.webp",
+      "members": [
+        {
+          "id": "member-6720cc139e964c51",
+          "name": "熹熹Remiki",
+          "aliases": [
+            "熹熹Remiki-StarWinK"
+          ],
+          "color": "紫色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E7%86%B9%E7%86%B9Remiki-StarWinK",
+          "portraitSource": "https://weibo.com/2/detail/5346763419683609",
+          "portrait": "/assets/idols/018ede3d803557b49ab7360b3969b9cc.webp",
+          "portraitFull": "/assets/idols/11d3b1472c377c4a308050b8bcbeb867.webp"
+        },
+        {
+          "id": "member-a77ee2238a6d8d4d",
+          "name": "饼饼Mochi",
+          "aliases": [
+            "饼饼Mochi-StarWinK"
+          ],
+          "color": "黄色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E9%A5%BC%E9%A5%BCMochi-StarWinK",
+          "portraitSource": "https://weibo.com/2/detail/5346763419683609",
+          "portrait": "/assets/idols/48ce647c5a3cee038c046f487ea1af0b.webp",
+          "portraitFull": "/assets/idols/7162fbfb0182d622f5f7f63b93c81d22.webp"
+        },
+        {
+          "id": "member-b8c255ac957b954f",
+          "name": "奈奈Nana",
+          "aliases": [
+            "奈奈Nana-StarWinK"
+          ],
+          "color": "橙色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E5%A5%88%E5%A5%88Nana-StarWinK",
+          "portraitSource": "https://weibo.com/2/detail/5346763419683609",
+          "portrait": "/assets/idols/a83b88104d498d3c388678af31dae6c4.webp",
+          "portraitFull": "/assets/idols/0e16d5f07a3180db4a1926b3ebfdd75f.webp"
+        },
+        {
+          "id": "member-70008caf0f3d43dc",
+          "name": "羽悠Yuu",
+          "aliases": [
+            "羽悠Yuu-StarWinK"
+          ],
+          "color": "水色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E7%BE%BD%E6%82%A0Yuu-StarWinK",
+          "portraitSource": "https://weibo.com/2/detail/5346763419683609",
+          "portrait": "/assets/idols/ae0e109578c62e750a4ca70010bc2b57.webp",
+          "portraitFull": "/assets/idols/c199acd4c5fd7611e85b844875824174.webp"
+        },
+        {
+          "id": "member-600b3585c2250ba7",
+          "name": "夜夜Yoruko",
+          "aliases": [
+            "夜夜Yoruko-StarWinK"
+          ],
+          "color": "红色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E5%A4%9C%E5%A4%9CYoruko-StarWinK",
+          "portraitSource": "https://weibo.com/2/detail/5346763419683609",
+          "portrait": "/assets/idols/77fa1ec3b7fe575287892df1ad0e2a7d.webp",
+          "portraitFull": "/assets/idols/dc8686abb0de0d1f383c437372d991d2.webp"
+        },
+        {
+          "id": "member-0faa7e6899df033e",
+          "name": "小芋Koimo",
+          "aliases": [
+            "小芋Koimo-StarWinK"
+          ],
+          "color": "绿色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E5%B0%8F%E8%8A%8BKoimo-StarWinK",
+          "portraitSource": "https://weibo.com/2/detail/5346763419683609",
+          "portrait": "/assets/idols/2de2df366212040a8eb9ad5608b868a8.webp",
+          "portraitFull": "/assets/idols/a417f2644c38299fcf6466c740c3ad59.webp"
+        },
+        {
+          "id": "member-5c6ec153e6397432",
+          "name": "晨仔Asahi",
+          "aliases": [
+            "晨仔Asahi-StarWinK"
+          ],
+          "color": "粉色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E6%99%A8%E4%BB%94Asahi-StarWinK",
+          "portraitSource": "https://weibo.com/2/detail/5346763419683609",
+          "portrait": "/assets/idols/53e3270b2c9cbdf1415c4edf72812825.webp",
+          "portraitFull": "/assets/idols/07eb05f259f79b0282fe5fbf7fb9d965.webp"
+        },
+        {
+          "id": "member-0989f72912f71c8c",
+          "name": "小羊Meme",
+          "aliases": [
+            "小羊Meme-StarWinK"
+          ],
+          "color": "白色",
+          "emoji": "",
+          "official": "https://weibo.com/n/%E5%B0%8F%E7%BE%8AMeme-StarWinK",
+          "portraitSource": "https://weibo.com/2/detail/5346763419683609",
+          "portrait": "/assets/idols/0599c8c6af0f9910d66e184239d3d1be.webp",
+          "portraitFull": "/assets/idols/3e702e2a33a8c171d7a43ffba9ddced3.webp"
         }
       ]
     }

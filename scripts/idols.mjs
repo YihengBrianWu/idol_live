@@ -1,14 +1,10 @@
 import { createHash } from 'node:crypto';
-import { readWeiboAnnouncement, readWeiboHtml, weiboPostUrl, weiboProfile } from './weibo.mjs';
-
-export const idolBoard = 'https://weibo.com/2/detail/5308924492256939';
 
 const rosterHeading = /成员(?:微博|导航|指路|列表|一览|介绍|资料|信息|情报|[：:])|(?:现役|正式|常驻|全体|正規)成员|[\[〖【][ ]*成员[ ]*[\]〗】]|メンバー.{0,6}成员|^[^\p{L}\p{N}]*成员[^\p{L}\p{N}]*$|\bmembers?\b/iu;
 const nextHeading = /^(?:近期|未来|本周|公开|现有|周边及)?(?:演出|活动|行程|日程|购票|商演|联系方式|合作|商务|特典|关于|原创|团体歌曲|所属|事务所|官方|粉丝群|超话|招募|转发|抽奖|物贩)|^(?:历代|原|前)成员/;
 const mentions = /@([\p{L}\p{N}_.\-·]{2,45})/gu;
 const departed = /毕业|畢業|卒業|卒业|退团|退團|离团|離團|前成员|原成员/;
 const guest = /飞行|飛行|(?:特邀|特别|客串)嘉宾/;
-const pinnedHeading = /置顶(?:导航|指路|介绍|信息|汇总|合集|帖)|置頂(?:導航|指路|介紹|信息|匯總|合集|帖)/;
 const keyOf = (name) => name.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const tag = (value) => value.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').trim();
 const profileLink = (handle) => 'https://weibo.com/n/' + encodeURIComponent(handle);
@@ -138,16 +134,6 @@ export function parseOfficialRoster(text, group, links = new Map()) {
   return [...members.values()];
 }
 
-export async function readIdolGuide(readPost) {
-  const { text } = await readPost(idolBoard.split('/').at(-1));
-  return new Map([...text.matchAll(mentions)].map(([, handle]) => [keyOf(handle), handle]));
-}
-
-export function findBoardHandle(group, guide) {
-  return [group.accountName, group.name, ...(group.aliases || [])].filter(Boolean)
-    .map((name) => guide?.get(keyOf(name))).find(Boolean) || group.boardHandle || '';
-}
-
 export function idolPostDraft({ author, text, source, mentionLinks }, kind, group, member) {
   const publisher = author?.trim() || '';
   const account = publisher ? profileLink(publisher) : '';
@@ -161,51 +147,4 @@ export function idolPostDraft({ author, text, source, mentionLinks }, kind, grou
   const name = group?.name || publisher.replace(/[_ -]*(?:official|公式)$/iu, '');
   const identity = group || { id: 'preview', name, aliases: [], members: [], accountName: publisher };
   return { fields: { name, official: group?.official || account, url: source }, members: parseOfficialRoster(text, identity, mentionLinks) };
-}
-
-function verifyRoster(post, candidate, id) {
-  const members = parseOfficialRoster(post.text, candidate, post.mentionLinks);
-  const current = new Set(candidate.members.map((member) => member.id));
-  const overlap = members.filter((member) => current.has(member.id)).length;
-  if (members.length < 2 || (current.size && overlap < Math.min(2, current.size)
-    && !/新体制|新體制|新阵容/.test(post.text.slice(0, 120)))) return null;
-  const supplemental = id === candidate.rosterId
-    ? candidate.members.filter((person) => person.confirmation && person.confirmation !== id && !guest.test(person.role)
-      && !departed.test(person.role) && !members.some((member) => member.id === person.id))
-    : [];
-  return [...members, ...supplemental];
-}
-
-export async function readIdolGroup(group, deadline, readPost = (id) => readWeiboAnnouncement(id, deadline)) {
-  const uid = group.official.match(/^https:\/\/weibo\.com\/u\/(\d+)$/)?.[1];
-  if (!uid) throw new Error('团体官博暂不可读');
-  const known = group.rosterId ? readPost(group.rosterId).catch(() => null) : null;
-  const profile = await readWeiboHtml('https://www.sina.cn/media/' + uid, deadline, 4200).then(weiboProfile).catch(() => null);
-  const candidate = { ...group, accountName: profile?.name || group.accountName };
-  const posts = profile?.posts || [];
-  const pinned = posts.find(({ text }) => pinnedHeading.test(text.slice(0, 100)) && !/招募|招新/.test(text.slice(0, 40)));
-  const highlighted = posts.filter(({ id, featured, text }) => featured && id !== pinned?.id
-    && (id === group.rosterId || hasRosterHeading(text) || /演出行程|近期行程|现体制|アー写/.test(text.slice(0, 100)))
-    && !/招募|招新|物贩规则更新/.test(text.slice(0, 40))).slice(0, 1);
-  const newestRoster = posts.find(({ id, text }) => id !== pinned?.id && id !== group.rosterId && hasRosterHeading(text));
-  const requests = new Map();
-  for (const entry of [pinned, ...highlighted, newestRoster, { id: group.rosterId }]) {
-    if (!entry?.id || requests.has(entry.id)) continue;
-    const response = entry.id === group.rosterId ? known : readPost(entry.id).catch(() => null);
-    requests.set(entry.id, { ...entry, response });
-  }
-
-  for (const { id, featured, response } of requests.values()) {
-    const post = await response;
-    if (!post) continue;
-    const members = verifyRoster(post, candidate, id);
-    if (!members) continue;
-    const recordedSource = id === group.rosterId ? group.rosterSource : '';
-    const rosterSource = pinnedHeading.test(post.text.slice(0, 120)) ? 'pinned'
-      : recordedSource || (featured ? 'featured' : 'official');
-    return { group: { ...candidate, rosterId: id, members, rosterSource, url: weiboPostUrl(id),
-      coverUrl: group.coverUrl || profile?.avatar }, verified: true };
-  }
-  if (!profile) throw new Error('团体官博暂时无法读取');
-  return { group: { ...candidate, coverUrl: group.coverUrl || profile.avatar }, verified: false };
 }

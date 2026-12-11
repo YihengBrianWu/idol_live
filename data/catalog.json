@@ -2660,6 +2660,222 @@
       ]
     },
     {
+      "id": "showstart-317500",
+      "city": "shanghai",
+      "date": "2026-12-05",
+      "title": "Ethereal Reverie~里里生日SP~",
+      "venue": "新世界树剧场",
+      "address": "上海市黄浦区南京西路2-68号新世界城12楼6号馆新世界树剧场",
+      "doors": "",
+      "start": "",
+      "kind": "生诞祭",
+      "ticketInfo": "¥50起",
+      "lineup": [
+        "StarLight",
+        "StarCandy",
+        "STARAXIS",
+        "Astoria",
+        "SPARKLE",
+        "StarWinK"
+      ],
+      "timeHint": "秀动标注 19:30，请核对入场与开演时间。",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "秀动票务",
+          "url": "https://www.showstart.com/event/317500"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/0fecab4217513a18345a2a67cebbd8eb.webp",
+          "label": "活动海报"
+        }
+      ]
+    },
+    {
+      "id": "showstart-317502",
+      "city": "shanghai",
+      "date": "2026-12-06",
+      "title": "Worries of the Scholar~海城Shiyo生日sp~",
+      "venue": "MAO Livehouse上海",
+      "address": "上海市黄浦区重庆南路308号3楼",
+      "kind": "生诞祭",
+      "ticketInfo": "¥75",
+      "lineup": [
+        "StarLight",
+        "STARAXIS",
+        "Astoria",
+        "SPARKLE",
+        "StarWinK"
+      ],
+      "timeHint": "秀动标注 12:00，请核对入场与开演时间。",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "秀动票务",
+          "url": "https://www.showstart.com/event/317502"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/1696712681d7120d93c26ad18202ada2.webp",
+          "label": "活动海报"
+        }
+      ]
+    },
+    {
+      "id": "showstart-317461",
+      "city": "guangzhou",
+      "date": "2026-12-04",
+      "title": "7 in GuangZhou Mini Fes",
+      "venue": "SDlivehouse",
+      "address": "广州市海珠区南洲路154号（侨建·HICITY ）2F 207",
+      "kind": "定期公演",
+      "ticketInfo": "¥3.20起",
+      "lineup": [
+        "ReaLume",
+        "RealizE",
+        "皇冠心Tiara"
+      ],
+      "timeHint": "秀动标注 18:30，请核对入场与开演时间。",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "秀动票务",
+          "url": "https://www.showstart.com/event/317461"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/f11bf1f25ed380483b015acbc2a730e9.webp",
+          "label": "活动海报"
+        }
+      ]
+    },
+    {
+      "id": "showstart-316588",
+      "city": "guangzhou",
+      "date": "2026-12-05",
+      "title": "GRAVITY GAME Vol.01",
+      "venue": "SDlivehouse",
+      "address": "广州市海珠区南洲路154号（侨建·HICITY ）2F 207",
+      "kind": "",
+      "ticketInfo": "¥9.80起",
+      "lineup": [
+        "惑星VORTEX",
+        "Misology",
+        "G-FO4CE"
+      ],
+      "timeHint": "秀动标注 13:00，请核对入场与开演时间。",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "秀动票务",
+          "url": "https://www.showstart.com/event/316588"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/f84fa54a0ce7afe1ab4c016857258744.webp",
+          "label": "活动海报"
+        }
+      ]
+    },
+    {
+      "id": "showstart-317376",
+      "city": "guangzhou",
+      "date": "2026-12-05",
+      "title": "「衔隙」苋苋2026生诞祭",
+      "venue": "MAO Livehouse广州中大店（二号馆）",
+      "address": "广州市海珠区新港西路82号中大门中大天地东3楼3501铺",
+      "kind": "生诞祭",
+      "ticketInfo": "¥75",
+      "lineup": [
+        "凌晨12点",
+        "StarHoney",
+        "空色轨迹",
+        "弥漫星云",
+        "银烁花火",
+        "SIRIUS",
+        "StarFairy"
+      ],
+      "timeHint": "秀动标注 12:00，请核对入场与开演时间。",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "秀动票务",
+          "url": "https://www.showstart.com/event/317376"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/a776890627a24038ae7cc91d55bee4d6.webp",
+          "label": "活动海报"
+        },
+        {
+          "path": "/assets/posters/56854bab23c94f1904a288747dd54cb5.webp",
+          "label": "时间表海报"
+        }
+      ]
+    },
+    {
+      "id": "showstart-317029",
+      "city": "shanghai",
+      "date": "2026-11-28",
+      "title": "7.in Fes. Shanghai vol.13~獣王と薔薇の叙事詩~",
+      "venue": "聚一场IDOL 南京西路新世界店",
+      "address": "上海市黄浦区南京西路2-68号 新世界12楼聚一场8号馆",
+      "kind": "",
+      "ticketInfo": "¥37起",
+      "lineup": [
+        "ReNus"
+      ],
+      "timeHint": "秀动标注 11:00，请核对入场与开演时间。",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "秀动票务",
+          "url": "https://www.showstart.com/event/317029"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/f3adce1ee525a89e173ec8764006ea0d.webp",
+          "label": "活动海报"
+        }
+      ]
+    },
+    {
+      "id": "showstart-316602",
+      "city": "shanghai",
+      "date": "2026-11-26",
+      "title": "StarWinK定期公演 ~RESONANCE Vol.2",
+      "venue": "聚一场IDOL 南京西路新世界店",
+      "address": "上海市黄浦区南京西路2-68号 新世界12楼聚一场8号馆",
+      "doors": "19:00",
+      "start": "19:30",
+      "kind": "定期公演",
+      "ticketInfo": "¥50起",
+      "lineup": [
+        "StarWink"
+      ],
+      "timeHint": "秀动标注 19:30，请核对入场与开演时间。",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "秀动票务",
+          "url": "https://www.showstart.com/event/316602"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/20b8cb38f9e31c88649dffb3c1e2e2e1.webp",
+          "label": "活动海报"
+        }
+      ]
+    },
+    {
       "id": "activity-ab13038f6f8e0fe690",
       "city": "shanghai",
       "date": "2026-11-22",
@@ -3009,6 +3225,2304 @@
           "name": "逢生の愛 & 第六页序",
           "start": "16:10",
           "end": "17:10"
+        }
+      ]
+    },
+    {
+      "id": "activity-284095c5488bea0f60",
+      "city": "guangzhou",
+      "date": "2026-12-04",
+      "title": "MOMENTIA TIME",
+      "venue": "MAO Livehouse广州中大店（一号馆）",
+      "address": "广州市海珠区新港西路82号中大门中大天地东3楼3501铺",
+      "doors": "18:40",
+      "start": "19:00",
+      "end": "22:00",
+      "kind": "",
+      "ocr": true,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/316526"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/7efc0df94b6e1e0455ab8e6ca775447e.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/21d9c4f7b22caa0cb00e1cc0055f450a.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "MISOLOGY",
+          "start": "19:00",
+          "end": "19:30"
+        },
+        {
+          "name": "StarNight",
+          "start": "19:30",
+          "end": "20:00"
+        },
+        {
+          "name": "惑星VORTEX",
+          "start": "20:00",
+          "end": "20:30"
+        },
+        {
+          "name": "Meltic",
+          "start": "20:30",
+          "end": "21:00"
+        },
+        {
+          "name": "凌晨12点",
+          "start": "21:00",
+          "end": "21:30"
+        },
+        {
+          "name": "G-FO4CE",
+          "start": "21:30",
+          "end": "22:00"
+        },
+        {
+          "name": "终演后特典",
+          "start": "22:20",
+          "end": "24:00"
+        }
+      ]
+    },
+    {
+      "id": "activity-636475e1b1499cd079",
+      "city": "guangzhou",
+      "date": "2026-12-06",
+      "title": "MOMENTIA 2ND ANNIVERSARY & RAGNAROCK GUANGZHOU",
+      "venue": "MAO Livehouse广州中大店（一号馆）",
+      "address": "广州市海珠区新港西路82号中大门中大天地东3楼3501铺",
+      "doors": "11:40",
+      "start": "12:00",
+      "end": "",
+      "kind": "",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/316793"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/46f7ff27da136478b2ff453415d32e40.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/6bf4c1ff2b3b57dd0fd793186b82d8f5.webp"
+        }
+      ]
+    },
+    {
+      "id": "activity-02ec91f35853218d55",
+      "city": "shanghai",
+      "date": "2026-12-02",
+      "title": "【舫Freya Fes  X Neon Nexus Special Live】",
+      "venue": "鼎植偶像公园",
+      "address": "上海市长宁区愚园路1398号B1层B1-B2",
+      "doors": "19:00",
+      "start": "19:20",
+      "end": "",
+      "kind": "",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://weibo.com/2/detail/5369836059230781"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/dd605636367b711c785d837639cfc84e.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/df61e8611229c767f7cc3c324212b35b.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "SAKASAMA",
+          "start": "19:20",
+          "end": "19:40"
+        },
+        {
+          "name": "JADX",
+          "start": "19:40",
+          "end": "20:00"
+        },
+        {
+          "name": "RERA",
+          "start": "20:00",
+          "end": "20:20"
+        },
+        {
+          "name": "ERROZ",
+          "start": "20:20",
+          "end": "20:40"
+        },
+        {
+          "name": "SOLAMENTE",
+          "start": "20:40",
+          "end": "21:00"
+        },
+        {
+          "name": "罐头Kiya SP",
+          "start": "21:00",
+          "end": "21:30"
+        },
+        {
+          "name": "TERROR SICKLE",
+          "start": "21:30",
+          "end": "21:50"
+        },
+        {
+          "name": "StarNight",
+          "start": "21:50",
+          "end": "22:10"
+        },
+        {
+          "name": "终演后特典会",
+          "start": "22:15",
+          "end": "23:45"
+        }
+      ]
+    },
+    {
+      "id": "activity-bd046794b51b0ee0d0",
+      "city": "shanghai",
+      "date": "2026-11-28",
+      "title": "Melody Wonderland~砂羽生日SP~",
+      "venue": "新世界树剧场",
+      "address": "上海市黄浦区南京西路2-68号新世界城12楼6号馆新世界树剧场",
+      "doors": "",
+      "start": "",
+      "end": "",
+      "kind": "生诞祭",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/316624"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/87797ac80995c65eeb1925d5e4dd73ca.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/efc3814c5855fb3d48d6e475356a8cfe.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "YUMEDOLL",
+          "start": "12:00",
+          "end": "12:20"
+        },
+        {
+          "name": "YUMEHIBIKI",
+          "start": "12:20",
+          "end": "12:40"
+        },
+        {
+          "name": "YUMEHANABI",
+          "start": "12:40",
+          "end": "13:00"
+        },
+        {
+          "name": "SPARKLE",
+          "start": "13:00",
+          "end": "13:25"
+        },
+        {
+          "name": "ASTORIA",
+          "start": "13:25",
+          "end": "13:50"
+        },
+        {
+          "name": "心动AFTERSCHOOL",
+          "start": "13:50",
+          "end": "14:15"
+        },
+        {
+          "name": "STARNIGHT",
+          "start": "14:15",
+          "end": "14:40"
+        },
+        {
+          "name": "STARAXIS",
+          "start": "14:40",
+          "end": "15:05"
+        },
+        {
+          "name": "凌晨12点",
+          "start": "15:05",
+          "end": "15:30"
+        },
+        {
+          "name": "青空日记SERENITAS",
+          "start": "15:30",
+          "end": "15:55"
+        },
+        {
+          "name": "STARWINK",
+          "start": "15:55",
+          "end": "16:20"
+        },
+        {
+          "name": "STARLIGHT",
+          "start": "16:20",
+          "end": "17:20"
+        }
+      ]
+    },
+    {
+      "id": "activity-5c548110b2abf9e9eb",
+      "city": "shanghai",
+      "date": "2026-11-29",
+      "title": "YGG IDOL Fes -佑酱Miyoo生日SP-",
+      "venue": "新世界树剧场",
+      "address": "上海市黄浦区南京西路2-68号新世界城12楼6号馆新世界树剧场",
+      "doors": "11:15",
+      "start": "11:30",
+      "end": "",
+      "kind": "生诞祭",
+      "ocr": true,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/317050"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/c7e1f3bf0f94da7367418e2d9dfcfcab.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/da4eb1dc67ea1e75b9a3112f3b713446.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "一骑当千XERO",
+          "start": "11:30",
+          "end": "11:45"
+        },
+        {
+          "name": "KomiPikari",
+          "start": "11:45",
+          "end": "12:00"
+        },
+        {
+          "name": "CHUEESIA",
+          "start": "12:00",
+          "end": "12:20"
+        },
+        {
+          "name": "ANTINOMY",
+          "start": "12:20",
+          "end": "12:40"
+        },
+        {
+          "name": "子绊TENKIZUNA",
+          "start": "12:40",
+          "end": "13:00"
+        },
+        {
+          "name": "朔望Syzygy",
+          "start": "13:00",
+          "end": "13:20"
+        },
+        {
+          "name": "Agape",
+          "start": "13:20",
+          "end": "13:40"
+        },
+        {
+          "name": "BubbleLabo",
+          "start": "13:40",
+          "end": "14:00"
+        },
+        {
+          "name": "NeonNight",
+          "start": "14:00",
+          "end": "14:20"
+        },
+        {
+          "name": "YUMEDOLL",
+          "start": "14:20",
+          "end": "14:40"
+        },
+        {
+          "name": "Idolzoo",
+          "start": "14:40",
+          "end": "15:00"
+        },
+        {
+          "name": "砂糖心跳DokiDoki",
+          "start": "15:00",
+          "end": "15:20"
+        },
+        {
+          "name": "佑酱Miyoo 生日SP",
+          "start": "15:20",
+          "end": "15:40"
+        },
+        {
+          "name": "换气时间",
+          "start": "15:40",
+          "end": "15:50"
+        },
+        {
+          "name": "ASTORIA",
+          "start": "15:50",
+          "end": "16:10"
+        },
+        {
+          "name": "StarLight",
+          "start": "16:10",
+          "end": "16:30"
+        },
+        {
+          "name": "Aetherlurk",
+          "start": "16:30",
+          "end": "16:50"
+        },
+        {
+          "name": "她蝶效应Psychelles",
+          "start": "16:50",
+          "end": "17:10"
+        },
+        {
+          "name": "YUMEUTSUTSU",
+          "start": "17:10",
+          "end": "17:30"
+        },
+        {
+          "name": "YUMEHIBIKI",
+          "start": "17:30",
+          "end": "17:50"
+        },
+        {
+          "name": "YUMEHANABI",
+          "start": "17:50",
+          "end": "18:10"
+        },
+        {
+          "name": "青空日记Serenitas",
+          "start": "18:10",
+          "end": "18:30"
+        },
+        {
+          "name": "StarWinK",
+          "start": "18:30",
+          "end": "18:50"
+        },
+        {
+          "name": "Sparkle",
+          "start": "18:50",
+          "end": "19:10"
+        },
+        {
+          "name": "异色星Harmonia",
+          "start": "19:10",
+          "end": "19:30"
+        },
+        {
+          "name": "ERROZ",
+          "start": "19:30",
+          "end": "19:50"
+        },
+        {
+          "name": "StarNight",
+          "start": "19:50",
+          "end": "20:10"
+        },
+        {
+          "name": "StarAxis",
+          "start": "20:10",
+          "end": "20:30"
+        },
+        {
+          "name": "凌晨12点",
+          "start": "20:30",
+          "end": "20:50"
+        }
+      ]
+    },
+    {
+      "id": "activity-9c92782d83dd13cbae",
+      "city": "xian",
+      "date": "2026-11-28",
+      "title": "Start Journey Idol Fes-FUYU- SJIF冬",
+      "venue": "西演SPACE·车库LIVE",
+      "address": "陕西西安雁塔区-雁翔路3369号-曲江创意谷B2层",
+      "doors": "",
+      "start": "14:00",
+      "end": "19:00",
+      "kind": "",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/315981"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/754762d482681a9f20136c9fac05f61b.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/f03ed3c08bcdcbb3584f81ad39c47676.webp"
+        },
+        {
+          "path": "/assets/posters/3a5e368aefc961e770e4c4680bc8a7e4.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/64dd4bc91b041dc8f3f9b153562eb823.webp"
+        },
+        {
+          "path": "/assets/posters/7a1504f197650cd3b49c84f4a943297a.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/fdb2e1f23c397cdf103dcb39357ccb11.webp"
+        }
+      ]
+    },
+    {
+      "id": "activity-589fbefaa5c8ae1038",
+      "city": "xian",
+      "date": "2026-11-29",
+      "title": "Start Journey Idol Fes-FUYU- SJIF冬",
+      "venue": "西演SPACE·B2 LIVE",
+      "address": "",
+      "doors": "",
+      "start": "",
+      "end": "",
+      "kind": "",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/315981"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/754762d482681a9f20136c9fac05f61b.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/f03ed3c08bcdcbb3584f81ad39c47676.webp"
+        },
+        {
+          "path": "/assets/posters/3a5e368aefc961e770e4c4680bc8a7e4.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/64dd4bc91b041dc8f3f9b153562eb823.webp"
+        },
+        {
+          "path": "/assets/posters/7a1504f197650cd3b49c84f4a943297a.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/fdb2e1f23c397cdf103dcb39357ccb11.webp"
+        }
+      ]
+    },
+    {
+      "id": "activity-787f1b55c58bf28cf9",
+      "city": "chengdu",
+      "date": "2026-11-25",
+      "title": "StarryWest Fes In CD",
+      "venue": "不歪LIVE(Mini厅)",
+      "address": "四川省成都市武侯区高升桥东路8~16号",
+      "doors": "",
+      "start": "20:00",
+      "end": "21:40",
+      "kind": "",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/316855"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/da3b3db7450402e0fa62d249e1159331.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/021537a326046ed091e7d231bdb9b216.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "StarMelody",
+          "start": "20:00",
+          "end": "20:25"
+        },
+        {
+          "name": "StarNight",
+          "start": "20:25",
+          "end": "20:50"
+        },
+        {
+          "name": "StarCandy",
+          "start": "20:50",
+          "end": "21:15"
+        },
+        {
+          "name": "StarRise",
+          "start": "21:15",
+          "end": "21:40"
+        }
+      ]
+    },
+    {
+      "id": "activity-f6a108b932427d21f3",
+      "city": "shanghai",
+      "date": "2026-11-19",
+      "title": "ReNus minifes vol.07",
+      "venue": "新世界树剧场",
+      "address": "上海市黄浦区南京西路2-68号新世界城12楼6号馆新世界树剧场",
+      "doors": "18:50",
+      "start": "19:00",
+      "end": "",
+      "kind": "定期公演",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/316144"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/6d453854ba12c5ecb9bf58ed1d92aa47.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/8fb69704f283bb31dbad49e5e7ea4b21.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "Token",
+          "start": "19:00",
+          "end": "19:20"
+        },
+        {
+          "name": "RealizE",
+          "start": "19:20",
+          "end": "19:40"
+        },
+        {
+          "name": "ReNus",
+          "start": "19:40",
+          "end": "20:05"
+        },
+        {
+          "name": "云梦CloudDream",
+          "start": "20:05",
+          "end": "20:25"
+        },
+        {
+          "name": "终特",
+          "start": "20:30",
+          "end": "22:30"
+        }
+      ]
+    },
+    {
+      "id": "activity-77aeceea2c4179b08b",
+      "city": "chongqing",
+      "date": "2026-11-21",
+      "title": "「 StarShips Fes～鸭鸭Ako生日SP · 无敌鸭崽祭～」",
+      "venue": "",
+      "address": "",
+      "doors": "15:20",
+      "start": "15:30",
+      "end": "20:40",
+      "kind": "生诞祭",
+      "ocr": true,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://weibo.com/2/detail/5367419530907142"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/4d3ca7ca79a38dc61858c0a743888aef.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/7e49e08dbbe80b685fff72d8a63d0882.webp"
+        },
+        {
+          "path": "/assets/posters/c280dc5b5e7eb79c23e89f20d246f69c.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/819eb71df07ab2c0c2762a6f610d4963.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "夜明序曲liora",
+          "start": "15:30",
+          "end": "15:45"
+        },
+        {
+          "name": "shirodyer",
+          "start": "15:45",
+          "end": "16:00"
+        },
+        {
+          "name": "CAMELLiA",
+          "start": "16:00",
+          "end": "16:15"
+        },
+        {
+          "name": "拾春紀Shukiya",
+          "start": "16:15",
+          "end": "16:30"
+        },
+        {
+          "name": "恋薬KUSURI",
+          "start": "16:30",
+          "end": "16:50"
+        },
+        {
+          "name": "薛定谔的喵",
+          "start": "16:50",
+          "end": "17:10"
+        },
+        {
+          "name": "LensBerry",
+          "start": "17:10",
+          "end": "17:30"
+        },
+        {
+          "name": "夜燐REYN",
+          "start": "17:30",
+          "end": "17:50"
+        },
+        {
+          "name": "躲猫猫PEEKABOO",
+          "start": "17:50",
+          "end": "18:10"
+        },
+        {
+          "name": "杨淳OM",
+          "start": "18:10",
+          "end": "18:30"
+        },
+        {
+          "name": "E&A人間計画",
+          "start": "18:30",
+          "end": "18:50"
+        },
+        {
+          "name": "StarNight",
+          "start": "18:50",
+          "end": "19:10"
+        },
+        {
+          "name": "PON!",
+          "start": "19:10",
+          "end": "19:30"
+        },
+        {
+          "name": "StarShips",
+          "start": "19:30",
+          "end": "19:50"
+        },
+        {
+          "name": "无敌鸭惠祭",
+          "start": "19:50",
+          "end": "20:40"
+        }
+      ]
+    },
+    {
+      "id": "activity-9d29fc1c14898f6461",
+      "city": "chongqing",
+      "date": "2026-11-22",
+      "title": "SPARK PLAN Vol.3～",
+      "venue": "",
+      "address": "",
+      "doors": "14:50",
+      "start": "15:00",
+      "end": "19:00",
+      "kind": "",
+      "ocr": true,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://weibo.com/2/detail/5367736567333473"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/d68037a7964de169fa03087a9ea499f3.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/a3d79dfb51d47970e2b26e72cbbdcdb5.webp"
+        },
+        {
+          "path": "/assets/posters/a1576741184e07338887608db92ea839.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/c9c3846cb4a18b51b0773ee918794652.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "夜明序曲liora",
+          "start": "15:00",
+          "end": "15:15"
+        },
+        {
+          "name": "ShiroDyer",
+          "start": "15:15",
+          "end": "15:30"
+        },
+        {
+          "name": "CAMELLiA",
+          "start": "15:30",
+          "end": "15:45"
+        },
+        {
+          "name": "拾春紀Shukiya",
+          "start": "15:45",
+          "end": "16:00"
+        },
+        {
+          "name": "恋薬KUSURI",
+          "start": "16:00",
+          "end": "16:20"
+        },
+        {
+          "name": "薛定谔的喵",
+          "start": "16:20",
+          "end": "16:40"
+        },
+        {
+          "name": "LensBerry",
+          "start": "16:40",
+          "end": "17:00"
+        },
+        {
+          "name": "夜燐REYN",
+          "start": "17:00",
+          "end": "17:20"
+        },
+        {
+          "name": "躲猫猫PEEKABOO",
+          "start": "17:20",
+          "end": "17:40"
+        },
+        {
+          "name": "E&A人間計画",
+          "start": "17:40",
+          "end": "18:00"
+        },
+        {
+          "name": "StarNight",
+          "start": "18:00",
+          "end": "18:20"
+        },
+        {
+          "name": "PON!",
+          "start": "18:20",
+          "end": "18:40"
+        },
+        {
+          "name": "StarShips",
+          "start": "18:40",
+          "end": "19:00"
+        }
+      ]
+    },
+    {
+      "id": "activity-1352a6e4350caac085",
+      "city": "guangzhou",
+      "date": "2026-11-14",
+      "title": "Mini Starry Fes In GZ",
+      "venue": "MAOLivehouse广州（永庆坊店）",
+      "address": "广州市荔湾区恩宁路265号3层",
+      "doors": "",
+      "start": "",
+      "end": "",
+      "kind": "",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/315467"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/9957c0e972b1cdae41280a624820a8e2.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/c894cc28828680b1caf8f9a3552f7074.webp"
+        }
+      ]
+    },
+    {
+      "id": "activity-68cb01459431dd13f7",
+      "city": "guangzhou",
+      "date": "2026-11-15",
+      "title": "光棱Fes1.0 · 异世界魔女降临",
+      "venue": "音乐唐人馆",
+      "address": "广州市荔湾区金花街道扬韬科技广场1906科技园区3号楼109-1铺、110-1铺、111-1铺",
+      "doors": "10:40",
+      "start": "11:00",
+      "end": "",
+      "kind": "",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/315346"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/d23f0a61142e35d2acc9982e84d52bd2.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/1354e0292590458111214185e55e5483.webp"
+        }
+      ]
+    },
+    {
+      "id": "activity-c96ae14a21bf1a2c19",
+      "city": "shanghai",
+      "date": "2026-11-07",
+      "title": "CREST ROCK VoL.1",
+      "venue": "聚一场IDOL 南京西路新世界店",
+      "address": "上海市黄浦区南京西路2-68号 新世界12楼聚一场8号馆",
+      "doors": "12:30",
+      "start": "13:00",
+      "end": "",
+      "kind": "",
+      "ocr": true,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/315072"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/e4dbf9bf112e4f857dc0498d6a39404c.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/db08db40ff6dc7b3cca732289044c97d.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "TerrorSickle",
+          "start": "13:00",
+          "end": ""
+        },
+        {
+          "name": "ANNYX",
+          "start": "13:25",
+          "end": ""
+        },
+        {
+          "name": "碎夜瑠璃LapisLazuli",
+          "start": "13:50",
+          "end": ""
+        },
+        {
+          "name": "Misology",
+          "start": "14:15",
+          "end": ""
+        },
+        {
+          "name": "青空日记Serenitas",
+          "start": "14:40",
+          "end": ""
+        },
+        {
+          "name": "惑星VORTEX",
+          "start": "15:05",
+          "end": ""
+        }
+      ]
+    },
+    {
+      "id": "activity-48b600fe58c4f32d86",
+      "city": "shanghai",
+      "date": "2026-11-08",
+      "title": "Tokimeki Fes 5.0 ~心动AfterSchool魏子珺Lizzy生诞场~",
+      "venue": "MAO Livehouse上海",
+      "address": "上海市黄浦区重庆南路308号3楼",
+      "doors": "11:30",
+      "start": "12:00",
+      "end": "21:10",
+      "kind": "生诞祭",
+      "ocr": true,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/314353"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/a9c90beb03aa7db15b12e0e48c393576.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/cf15f58d06252fe4d1a5f1c1d02e0078.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "凌晨12点",
+          "start": "12:00",
+          "end": "12:25"
+        },
+        {
+          "name": "Sparkle",
+          "start": "12:25",
+          "end": "12:45"
+        },
+        {
+          "name": "StarLight",
+          "start": "12:45",
+          "end": "13:05"
+        },
+        {
+          "name": "Astoria",
+          "start": "13:05",
+          "end": "13:25"
+        },
+        {
+          "name": "StarAxis",
+          "start": "13:25",
+          "end": "13:50"
+        },
+        {
+          "name": "SORAYUME",
+          "start": "13:50",
+          "end": "14:15"
+        },
+        {
+          "name": "青空日记Serenitas",
+          "start": "14:15",
+          "end": "14:40"
+        },
+        {
+          "name": "ReNus",
+          "start": "14:40",
+          "end": "15:05"
+        },
+        {
+          "name": "恋音契约",
+          "start": "15:05",
+          "end": "15:30"
+        },
+        {
+          "name": "YUMETORI",
+          "start": "15:30",
+          "end": "15:55"
+        },
+        {
+          "name": "鲸鱼汽水",
+          "start": "15:55",
+          "end": "16:20"
+        },
+        {
+          "name": "YUMEHANABI",
+          "start": "16:20",
+          "end": "16:40"
+        },
+        {
+          "name": "StarWinK",
+          "start": "16:40",
+          "end": "17:05"
+        },
+        {
+          "name": "心动AfterSchool",
+          "start": "17:05",
+          "end": "17:30"
+        },
+        {
+          "name": "碎夜瑠璃LapisLazuli",
+          "start": "17:30",
+          "end": "17:55"
+        },
+        {
+          "name": "电波TOXIC",
+          "start": "17:55",
+          "end": "18:20"
+        },
+        {
+          "name": "惑星VORTEX",
+          "start": "18:20",
+          "end": "18:45"
+        },
+        {
+          "name": "Lizzy生日SP",
+          "start": "18:45",
+          "end": "19:45"
+        },
+        {
+          "name": "TerrorSickle",
+          "start": "19:55",
+          "end": "20:20"
+        },
+        {
+          "name": "ANNYX",
+          "start": "20:20",
+          "end": "20:45"
+        },
+        {
+          "name": "Misology",
+          "start": "20:45",
+          "end": "21:10"
+        }
+      ]
+    },
+    {
+      "id": "activity-5e36e6c96c5c740835",
+      "city": "shanghai",
+      "date": "2026-11-01",
+      "title": "ULTIMATUM GAME & 小桥Chiru BIRTHDAY SPECIAL ～ CH12uP14 ～",
+      "venue": "MAO Livehouse上海",
+      "address": "上海市黄浦区重庆南路308号3楼",
+      "doors": "18:00",
+      "start": "18:30",
+      "end": "21:20",
+      "kind": "",
+      "ocr": true,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/313660"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/7404845daa7e367ce2d162003b318d4f.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/f662c75be364b41eeef0697b765681fa.webp"
+        },
+        {
+          "path": "/assets/posters/c16f405a29f62a943167cff1ca4d6068.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/45a6e6bad5047695570771cf0ba4aa2a.webp"
+        },
+        {
+          "path": "/assets/posters/536e2e8082382d5dcc4c2dec851ea008.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/7e527797f4302f4090e4dd958c575f76.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "惑星VORTEX",
+          "start": "18:30",
+          "end": "18:55"
+        },
+        {
+          "name": "Aetherlurk",
+          "start": "18:55",
+          "end": "19:15"
+        },
+        {
+          "name": "心动AfterSchool",
+          "start": "19:15",
+          "end": "19:40"
+        },
+        {
+          "name": "碎夜瑠璃LapisLzuli",
+          "start": "19:40",
+          "end": "20:05"
+        },
+        {
+          "name": "Misology",
+          "start": "20:05",
+          "end": "20:30"
+        },
+        {
+          "name": "ANNYX&小桥生日SP",
+          "start": "20:30",
+          "end": "21:20"
+        }
+      ]
+    },
+    {
+      "id": "activity-e5913f1926e1d62b68",
+      "city": "chongqing",
+      "date": "2026-11-07",
+      "title": "- 弥九FES Vol. 1 韵舞霓裳 - 国风主题拼盘",
+      "venue": "重庆MAOLiveHouse",
+      "address": "观音桥龙湖新壹街店",
+      "doors": "13:20",
+      "start": "13:30",
+      "end": "21:20",
+      "kind": "",
+      "ocr": true,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://weibo.com/2/detail/5361228792990410"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/c875c2c5496cc6f67569b50c09a31ba6.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/aba990bcec79ee66cb3245dc9e556022.webp"
+        },
+        {
+          "path": "/assets/posters/76ef04f0b73ebc9e27e41c29911e923e.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/3c9d683cba58e69e756e4903d4df237a.webp"
+        },
+        {
+          "path": "/assets/posters/9163c53aa7a729dd9c455a1055d5d2f0.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/9bd4c5459f59e477186656e6aba69f1e.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "LoveLoading",
+          "start": "13:30",
+          "end": "13:50"
+        },
+        {
+          "name": "夜明序曲liora",
+          "start": "13:50",
+          "end": "14:10"
+        },
+        {
+          "name": "拾春纪Shukiya",
+          "start": "14:10",
+          "end": "14:30"
+        },
+        {
+          "name": "CAMELLiA",
+          "start": "14:30",
+          "end": "14:50"
+        },
+        {
+          "name": "KiraFiesta",
+          "start": "14:50",
+          "end": "15:10"
+        },
+        {
+          "name": "恋薬KUSURI",
+          "start": "15:10",
+          "end": "15:30"
+        },
+        {
+          "name": "KyuMent",
+          "start": "15:30",
+          "end": "15:50"
+        },
+        {
+          "name": "ShiroDyer",
+          "start": "15:50",
+          "end": "16:10"
+        },
+        {
+          "name": "ARCHE PIECE",
+          "start": "16:10",
+          "end": "16:30"
+        },
+        {
+          "name": "LensBerry",
+          "start": "16:30",
+          "end": "16:50"
+        },
+        {
+          "name": "NeonNight",
+          "start": "16:50",
+          "end": "17:10"
+        },
+        {
+          "name": "薛定谔的喵",
+          "start": "17:10",
+          "end": "17:30"
+        },
+        {
+          "name": "神的爱恋诗",
+          "start": "17:30",
+          "end": "17:50"
+        },
+        {
+          "name": "躲猫猫PEEKABOO",
+          "start": "17:50",
+          "end": "18:10"
+        },
+        {
+          "name": "StarShips",
+          "start": "18:10",
+          "end": "18:30"
+        },
+        {
+          "name": "国风合作舞台",
+          "start": "18:30",
+          "end": "19:00"
+        },
+        {
+          "name": "夜燐REYN",
+          "start": "19:10",
+          "end": "19:30"
+        },
+        {
+          "name": "StarNight",
+          "start": "19:30",
+          "end": "19:50"
+        },
+        {
+          "name": "E&A人間計画",
+          "start": "19:50",
+          "end": "20:20"
+        },
+        {
+          "name": "PON!",
+          "start": "20:20",
+          "end": "20:50"
+        },
+        {
+          "name": "山海誓约",
+          "start": "20:50",
+          "end": "21:20"
+        }
+      ]
+    },
+    {
+      "id": "activity-96d73d9c4de69846c1",
+      "city": "chongqing",
+      "date": "2026-11-08",
+      "title": "弥九FES Vol. 2 鱼芽Sayori&茶桃Momoko 生日SP",
+      "venue": "",
+      "address": "",
+      "doors": "12:50",
+      "start": "13:00",
+      "end": "21:40",
+      "kind": "生诞祭",
+      "ocr": true,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://weibo.com/2/detail/5362719249401445"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/7d1a5d1c21a25108a3646547c25af7c0.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/b8a798befdbea2c28cfc00c4a3967c0f.webp"
+        },
+        {
+          "path": "/assets/posters/145d95ac570bfbc9a791b197786327ff.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/e9f24d3c613e357c9ed927ca3fdfa96f.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "夜明序曲liora",
+          "start": "13:00",
+          "end": "13:20"
+        },
+        {
+          "name": "ARCHE PIECE",
+          "start": "13:20",
+          "end": "13:40"
+        },
+        {
+          "name": "拾春纪Shukiya",
+          "start": "13:40",
+          "end": "14:00"
+        },
+        {
+          "name": "KiraFiesta",
+          "start": "14:00",
+          "end": "14:20"
+        },
+        {
+          "name": "CAMELLiA",
+          "start": "14:20",
+          "end": "14:40"
+        },
+        {
+          "name": "恋薬KUSURI",
+          "start": "14:40",
+          "end": "15:00"
+        },
+        {
+          "name": "LensBerry",
+          "start": "15:00",
+          "end": "15:20"
+        },
+        {
+          "name": "NeonNight",
+          "start": "15:20",
+          "end": "15:40"
+        },
+        {
+          "name": "KyuMent",
+          "start": "15:40",
+          "end": "16:00"
+        },
+        {
+          "name": "ShiroDyer",
+          "start": "16:00",
+          "end": "16:20"
+        },
+        {
+          "name": "薛定谔的喵",
+          "start": "16:20",
+          "end": "16:40"
+        },
+        {
+          "name": "ReBeat",
+          "start": "16:40",
+          "end": "17:00"
+        },
+        {
+          "name": "神的爱恋诗",
+          "start": "17:00",
+          "end": "17:20"
+        },
+        {
+          "name": "躲猫猫PEEKABOO",
+          "start": "17:20",
+          "end": "17:40"
+        },
+        {
+          "name": "StarShips",
+          "start": "17:40",
+          "end": "18:00"
+        },
+        {
+          "name": "鱼芽生日sp",
+          "start": "18:00",
+          "end": "18:30"
+        },
+        {
+          "name": "茶桃生日sp",
+          "start": "18:30",
+          "end": "19:00"
+        },
+        {
+          "name": "夜燐REYN",
+          "start": "19:00",
+          "end": "19:20"
+        },
+        {
+          "name": "杨淳om",
+          "start": "19:20",
+          "end": "19:40"
+        },
+        {
+          "name": "StarNight",
+          "start": "19:40",
+          "end": "20:10"
+        },
+        {
+          "name": "E&A人間計画",
+          "start": "20:10",
+          "end": "20:40"
+        },
+        {
+          "name": "PON!",
+          "start": "20:40",
+          "end": "21:10"
+        },
+        {
+          "name": "山海誓约",
+          "start": "21:10",
+          "end": "21:40"
+        }
+      ]
+    },
+    {
+      "id": "activity-bcbb9d2b5e6abba5ff",
+      "city": "chengdu",
+      "date": "2026-11-01",
+      "title": "LumenFES vol.4",
+      "venue": "不歪LIVE(Mini厅)",
+      "address": "四川省成都市武侯区高升桥东路8~16号",
+      "doors": "13:50",
+      "start": "14:00",
+      "end": "19:20",
+      "kind": "",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/314479"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/8acf0b42fc0e2d9f6485f651bc46897b.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/fafead6aac3be9895cdb857a2bf43fda.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "Viva",
+          "start": "14:00",
+          "end": "14:20"
+        },
+        {
+          "name": "StarMelody",
+          "start": "14:20",
+          "end": "14:40"
+        },
+        {
+          "name": "StarShips",
+          "start": "14:40",
+          "end": "15:00"
+        },
+        {
+          "name": "陨星VoidDive",
+          "start": "15:00",
+          "end": "15:20"
+        },
+        {
+          "name": "ARCHÉ PIECE",
+          "start": "15:20",
+          "end": "15:40"
+        },
+        {
+          "name": "KiraFiesta",
+          "start": "15:40",
+          "end": "16:00"
+        },
+        {
+          "name": "StarCandy",
+          "start": "16:00",
+          "end": "16:20"
+        },
+        {
+          "name": "Azurerift青隙透過",
+          "start": "16:20",
+          "end": "16:40"
+        },
+        {
+          "name": "TENKI",
+          "start": "16:40",
+          "end": "17:00"
+        },
+        {
+          "name": "永夜Eos",
+          "start": "17:00",
+          "end": "17:20"
+        },
+        {
+          "name": "±Zero",
+          "start": "17:20",
+          "end": "17:40"
+        },
+        {
+          "name": "StarNight",
+          "start": "17:40",
+          "end": "18:00"
+        },
+        {
+          "name": "PON!",
+          "start": "18:00",
+          "end": "18:20"
+        },
+        {
+          "name": "KyuMent",
+          "start": "18:20",
+          "end": "18:40"
+        },
+        {
+          "name": "StarRise",
+          "start": "18:40",
+          "end": "19:00"
+        },
+        {
+          "name": "idolzoo",
+          "start": "19:00",
+          "end": "19:20"
+        }
+      ]
+    },
+    {
+      "id": "activity-8d97623e2d66fc4414",
+      "city": "chengdu",
+      "date": "2026-10-31",
+      "title": "永夜Eos x Symbiosis共生",
+      "venue": "NUART锦江-城市艺术中心5F",
+      "address": "四川省成都市锦江区永安路666号",
+      "doors": "13:20",
+      "start": "13:30",
+      "end": "19:50",
+      "kind": "",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://weibo.com/2/detail/5359839656020475"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/ce1cbe82c1876b34a39c012aaf4ec132.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/53ecf5a1df78a68f2919e58dcc8d89d2.webp"
+        },
+        {
+          "path": "/assets/posters/75ff753d7acf9e31c82cdecd6f59ccf4.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/267b6fe186eb47327a5ddfa50ac65dfa.webp"
+        },
+        {
+          "path": "/assets/posters/1650ba100e94d144b9ac6092ae3c1ca7.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/44031e98909a66478124a7c875dcf778.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "KyuMent",
+          "start": "13:30",
+          "end": "13:45"
+        },
+        {
+          "name": "KiraFiesta",
+          "start": "13:45",
+          "end": "14:00"
+        },
+        {
+          "name": "锈蚀革命REvolution",
+          "start": "14:00",
+          "end": "14:15"
+        },
+        {
+          "name": "StarMelody",
+          "start": "14:15",
+          "end": "14:30"
+        },
+        {
+          "name": "陨星VoidDive",
+          "start": "14:30",
+          "end": "14:45"
+        },
+        {
+          "name": "Viva",
+          "start": "14:45",
+          "end": "15:00"
+        },
+        {
+          "name": "idolzoo",
+          "start": "15:00",
+          "end": "15:15"
+        },
+        {
+          "name": "Mew",
+          "start": "15:15",
+          "end": "15:30"
+        },
+        {
+          "name": "StarShips",
+          "start": "15:30",
+          "end": "15:45"
+        },
+        {
+          "name": "ARCHEPIECE",
+          "start": "15:45",
+          "end": "16:00"
+        },
+        {
+          "name": "TENKI",
+          "start": "16:00",
+          "end": "16:15"
+        },
+        {
+          "name": "±Zero",
+          "start": "16:15",
+          "end": "16:30"
+        },
+        {
+          "name": "StarCandy",
+          "start": "16:30",
+          "end": "16:45"
+        },
+        {
+          "name": "Azurerift青隙透过",
+          "start": "16:45",
+          "end": "17:05"
+        },
+        {
+          "name": "StarRise",
+          "start": "17:05",
+          "end": "17:25"
+        },
+        {
+          "name": "永夜Eos",
+          "start": "17:25",
+          "end": "17:45"
+        },
+        {
+          "name": "MikuRo",
+          "start": "17:45",
+          "end": "18:05"
+        },
+        {
+          "name": "StarNight",
+          "start": "18:05",
+          "end": "18:20"
+        },
+        {
+          "name": "PON!",
+          "start": "18:20",
+          "end": "18:40"
+        },
+        {
+          "name": "药KUSURI生日SP",
+          "start": "18:40",
+          "end": "19:20"
+        },
+        {
+          "name": "NIKU生日SP",
+          "start": "19:20",
+          "end": "19:50"
+        }
+      ]
+    },
+    {
+      "id": "activity-bb63478b8734484d5a",
+      "city": "shanghai",
+      "date": "2026-10-31",
+      "title": "YGG IDOL Fes -10.31专场-",
+      "venue": "新世界树剧场",
+      "address": "上海市黄浦区南京西路2-68号新世界城12楼6号馆新世界树剧场",
+      "doors": "11:40",
+      "start": "12:00",
+      "end": "21:10",
+      "kind": "专场",
+      "ocr": true,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/314335"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/6bac3e6a74ea3169ad95a6814deda6d9.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/441d325f16b42c4611f9997c33b826cc.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "朔望Syzygy",
+          "start": "12:00",
+          "end": "12:20"
+        },
+        {
+          "name": "YUMEUTSUTSU",
+          "start": "12:20",
+          "end": "12:40"
+        },
+        {
+          "name": "SUEÑO",
+          "start": "12:40",
+          "end": "13:00"
+        },
+        {
+          "name": "JADX",
+          "start": "13:00",
+          "end": "13:20"
+        },
+        {
+          "name": "异色星Harmonia",
+          "start": "13:20",
+          "end": "13:40"
+        },
+        {
+          "name": "SORAYUME",
+          "start": "13:40",
+          "end": "14:00"
+        },
+        {
+          "name": "SUSURRO",
+          "start": "14:00",
+          "end": "14:20"
+        },
+        {
+          "name": "SolameMte",
+          "start": "14:20",
+          "end": "14:40"
+        },
+        {
+          "name": "Misology",
+          "start": "14:40",
+          "end": "15:00"
+        },
+        {
+          "name": "StarAxis",
+          "start": "15:00",
+          "end": "15:25"
+        },
+        {
+          "name": "惑星VORTEX",
+          "start": "15:25",
+          "end": "15:50"
+        },
+        {
+          "name": "换气时间",
+          "start": "15:50",
+          "end": "16:00"
+        },
+        {
+          "name": "Sparkle",
+          "start": "16:00",
+          "end": "16:20"
+        },
+        {
+          "name": "Astoria",
+          "start": "16:20",
+          "end": "16:40"
+        },
+        {
+          "name": "心动AfterSchool",
+          "start": "16:40",
+          "end": "17:00"
+        },
+        {
+          "name": "YUMEDOLL",
+          "start": "17:00",
+          "end": "17:20"
+        },
+        {
+          "name": "鲸鱼汽水",
+          "start": "17:20",
+          "end": "17:40"
+        },
+        {
+          "name": "青空日记Serenitas",
+          "start": "17:40",
+          "end": "18:00"
+        },
+        {
+          "name": "StarLight",
+          "start": "18:00",
+          "end": "18:20"
+        },
+        {
+          "name": "YUMEHANABI",
+          "start": "18:20",
+          "end": "18:40"
+        },
+        {
+          "name": "YUMETORI",
+          "start": "18:40",
+          "end": "19:05"
+        },
+        {
+          "name": "YUMEHIBIKI",
+          "start": "19:05",
+          "end": "19:30"
+        },
+        {
+          "name": "碎夜瑠璃LapisLazuli",
+          "start": "19:30",
+          "end": "19:55"
+        },
+        {
+          "name": "ANNYX",
+          "start": "19:55",
+          "end": "20:20"
+        },
+        {
+          "name": "凌晨12点",
+          "start": "20:20",
+          "end": "20:45"
+        },
+        {
+          "name": "StarWinK",
+          "start": "20:45",
+          "end": "21:10"
+        }
+      ]
+    },
+    {
+      "id": "activity-be2aee434e7f0bd4dd",
+      "city": "shanghai",
+      "date": "2026-10-30",
+      "title": "凌晨12点 定期公演 DEMOLITION PLAN",
+      "venue": "聚一场IDOL 中山公园又又中心店",
+      "address": "上海市长宁区长宁路823号又又中心B1聚一场 5号馆",
+      "doors": "19:30",
+      "start": "",
+      "end": "",
+      "kind": "定期公演",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/313852"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/6045be1e0e7ea7b61683d19f363fd850.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/e4b27da002ca8c537efeb568f1df90a4.webp"
+        }
+      ]
+    },
+    {
+      "id": "activity-caa8b156850a4b4ab7",
+      "city": "shanghai",
+      "date": "2026-10-24",
+      "title": "ULTIMATUM GAME SPECIAL~MEOW MEOW WOOF WOOF LIVE",
+      "venue": "聚一场IDOL 南京西路新世界店",
+      "address": "上海市黄浦区南京西路2-68号 新世界12楼聚一场8号馆",
+      "doors": "12:15",
+      "start": "12:30",
+      "end": "14:30",
+      "kind": "",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/313191"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/49cccc674d2447c9028157d181b122d9.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/dda4171dc9cb91a349dfadd54490931b.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "STARLIGHT",
+          "start": "12:30",
+          "end": "13:00"
+        },
+        {
+          "name": "STARNIGHT",
+          "start": "13:00",
+          "end": "13:30"
+        },
+        {
+          "name": "碎夜瑠璃LAPISLAZULI",
+          "start": "13:30",
+          "end": "14:00"
+        },
+        {
+          "name": "ANNYX",
+          "start": "14:00",
+          "end": "14:30"
+        }
+      ]
+    },
+    {
+      "id": "activity-05791c43ba17bbf131",
+      "city": "shanghai",
+      "date": "2026-10-25",
+      "title": "YGG IDOL Fes -10.25 晚场-",
+      "venue": "新世界树剧场",
+      "address": "上海市黄浦区南京西路2-68号新世界城12楼6号馆新世界树剧场",
+      "doors": "15:45",
+      "start": "16:00",
+      "end": "22:15",
+      "kind": "",
+      "ocr": false,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/313602"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/2c29ba6ccb7c3108c8a42b8395cdb8ce.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/a94ac0070f3d46437184a91429d71919.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "一骑当千hispark",
+          "start": "16:00",
+          "end": "16:15"
+        },
+        {
+          "name": "RAIJIN",
+          "start": "16:15",
+          "end": "16:30"
+        },
+        {
+          "name": "花与心事",
+          "start": "16:30",
+          "end": "16:45"
+        },
+        {
+          "name": "BubbleLabo",
+          "start": "16:45",
+          "end": "17:00"
+        },
+        {
+          "name": "第六页序",
+          "start": "17:00",
+          "end": "17:15"
+        },
+        {
+          "name": "YUMEDOLL",
+          "start": "17:15",
+          "end": "17:35"
+        },
+        {
+          "name": "YUMEUTSUTSU",
+          "start": "17:35",
+          "end": "17:55"
+        },
+        {
+          "name": "YUMETORI",
+          "start": "17:55",
+          "end": "18:15"
+        },
+        {
+          "name": "YUMEHIBIKI",
+          "start": "18:15",
+          "end": "18:35"
+        },
+        {
+          "name": "電波TOXIC",
+          "start": "18:35",
+          "end": "18:55"
+        },
+        {
+          "name": "SORAYUME",
+          "start": "18:55",
+          "end": "19:15"
+        },
+        {
+          "name": "碎夜瑠璃LapisLazuli",
+          "start": "19:15",
+          "end": "19:35"
+        },
+        {
+          "name": "ANNYX",
+          "start": "19:35",
+          "end": "19:55"
+        },
+        {
+          "name": "StarLight",
+          "start": "19:55",
+          "end": "20:15"
+        },
+        {
+          "name": "Astoria",
+          "start": "20:15",
+          "end": "20:35"
+        },
+        {
+          "name": "StarNight",
+          "start": "20:35",
+          "end": "20:55"
+        },
+        {
+          "name": "Sparkle",
+          "start": "20:55",
+          "end": "21:15"
+        },
+        {
+          "name": "JADX",
+          "start": "21:15",
+          "end": "21:35"
+        },
+        {
+          "name": "朔望Syzygy",
+          "start": "21:35",
+          "end": "21:55"
+        },
+        {
+          "name": "EMBEFUSE",
+          "start": "21:55",
+          "end": "22:15"
+        }
+      ]
+    },
+    {
+      "id": "activity-23fe1e042743c93009",
+      "city": "shanghai",
+      "date": "2026-09-27",
+      "title": "ULTIMATUM GAME & 唯一Ue X 陌乌Momoku BIRTHDAY SPECIAL ~少女A的Love Song & DREAM EDEN ~",
+      "venue": "MAO Livehouse上海",
+      "address": "上海市黄浦区重庆南路308号3楼",
+      "doors": "12:00",
+      "start": "12:30",
+      "end": "20:00",
+      "kind": "",
+      "ocr": true,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://www.showstart.com/event/310956"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/979406a7843a96fed55e9a7ac73da8a4.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/3de14cfeb34d4e63094848642874783f.webp"
+        },
+        {
+          "path": "/assets/posters/ed7270a17a20f9a839b33749b2c7cee2.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/b26a541de1e4ba3961e42b2cc75a01d4.webp"
+        },
+        {
+          "path": "/assets/posters/bc1d279f91af4e71dbc9bf69ebd94542.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/551aa75712307dab618ea2e189f26a08.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "SIN RETORNO",
+          "start": "12:30",
+          "end": "12:55"
+        },
+        {
+          "name": "SUSURRO",
+          "start": "12:55",
+          "end": "13:25"
+        },
+        {
+          "name": "StarLight",
+          "start": "13:25",
+          "end": "13:55"
+        },
+        {
+          "name": "青空日记Serenitas",
+          "start": "13:55",
+          "end": "14:25"
+        },
+        {
+          "name": "電波TOXIC",
+          "start": "14:30",
+          "end": "15:00"
+        },
+        {
+          "name": "StarAxis",
+          "start": "15:00",
+          "end": "15:30"
+        },
+        {
+          "name": "JADX",
+          "start": "15:30",
+          "end": "16:00"
+        },
+        {
+          "name": "Misology &Ue生日SP",
+          "start": "16:00",
+          "end": "17:00"
+        },
+        {
+          "name": "碎夜瑠璃LapisLzuli &Momoku生日SP",
+          "start": "17:00",
+          "end": "18:00"
+        },
+        {
+          "name": "惑星VORTEX",
+          "start": "18:05",
+          "end": "18:30"
+        },
+        {
+          "name": "心动AfterSchool",
+          "start": "18:30",
+          "end": "19:00"
+        },
+        {
+          "name": "ANNYX",
+          "start": "19:00",
+          "end": "19:30"
+        },
+        {
+          "name": "StarWinK",
+          "start": "19:30",
+          "end": "20:00"
+        }
+      ]
+    },
+    {
+      "id": "activity-06485cd76a1419e40b",
+      "city": "chengdu",
+      "date": "2026-09-27",
+      "title": "💕真物Fes Vol.1💕 ～悠咪Umi2026生诞祭～",
+      "venue": "麓湖水上剧场",
+      "address": "成都市天府新区华阳街道麓湖水城艺展中心1600号",
+      "doors": "12:40",
+      "start": "13:00",
+      "end": "19:40",
+      "kind": "生诞祭",
+      "ocr": true,
+      "timeHint": "",
+      "femaleBill": true,
+      "sources": [
+        {
+          "label": "活动公告",
+          "url": "https://weibo.com/2/detail/5346718145055866"
+        }
+      ],
+      "images": [
+        {
+          "path": "/assets/posters/72f772d6b276dbba84e0fd679a8e775c.webp",
+          "label": "活动海报",
+          "thumbnail": "/assets/posters/a888e5a25fde6e3448a51a31526659bd.webp"
+        },
+        {
+          "path": "/assets/posters/dd8438e084a4a7e71f7449c9b952666e.webp",
+          "label": "详情图片",
+          "thumbnail": "/assets/posters/835a1b41a04952a5792830b0bc60634c.webp"
+        }
+      ],
+      "schedule": [
+        {
+          "name": "陨星VoidDive",
+          "start": "13:00",
+          "end": "13:20"
+        },
+        {
+          "name": "Viva",
+          "start": "13:20",
+          "end": "13:40"
+        },
+        {
+          "name": "Mew",
+          "start": "13:40",
+          "end": "14:00"
+        },
+        {
+          "name": "New Land",
+          "start": "14:00",
+          "end": "14:20"
+        },
+        {
+          "name": "夜明序曲Liora",
+          "start": "14:20",
+          "end": "14:40"
+        },
+        {
+          "name": "LensBerry",
+          "start": "14:40",
+          "end": "15:00"
+        },
+        {
+          "name": "永夜Eos",
+          "start": "15:00",
+          "end": "15:20"
+        },
+        {
+          "name": "Bubble Nova 泡泡新星",
+          "start": "15:20",
+          "end": "15:40"
+        },
+        {
+          "name": "NeonNight",
+          "start": "15:40",
+          "end": "16:00"
+        },
+        {
+          "name": "StarMelody",
+          "start": "16:00",
+          "end": "16:20"
+        },
+        {
+          "name": "KyuMent",
+          "start": "16:20",
+          "end": "16:40"
+        },
+        {
+          "name": "StarRise",
+          "start": "16:40",
+          "end": "17:00"
+        },
+        {
+          "name": "TENKI",
+          "start": "17:00",
+          "end": "17:20"
+        },
+        {
+          "name": "StarCandy",
+          "start": "17:20",
+          "end": "17:40"
+        },
+        {
+          "name": "KiraFiesta",
+          "start": "17:40",
+          "end": "18:00"
+        },
+        {
+          "name": "idolzoo",
+          "start": "18:00",
+          "end": "18:20"
+        },
+        {
+          "name": "±Zero",
+          "start": "18:20",
+          "end": "18:40"
+        },
+        {
+          "name": "StarNight",
+          "start": "18:40",
+          "end": "19:00"
+        },
+        {
+          "name": "悠咪Umi生日SP",
+          "start": "19:00",
+          "end": "19:40"
         }
       ]
     }

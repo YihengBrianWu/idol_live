@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { cities, validDate, validTime } from '../dist/dates.mjs';
+import { addDays, cities, validDate, validTime } from '../dist/dates.mjs';
 
 const execute = promisify(execFile);
 const swiftSource = fileURLToPath(new URL('./ocr.swift', import.meta.url));
@@ -83,6 +83,19 @@ function posterDate(lines, text) {
   return validDate(candidate) ? candidate : '';
 }
 
+export function posterCoversNextDay(raw, date) {
+  if (!validDate(date)) return false;
+  const [year, month, day] = date.split('-').map(Number);
+  const [nextYear, nextMonth, nextDay] = addDays(date, 1).split('-').map(Number);
+  const ranges = normalized(raw).matchAll(/(?<![\d./])(?:(20\d{2})[./年-])?(\d{1,2})[./月-](\d{1,2})日?(?:[ \t]*\([\p{L}]{1,10}\))?\s*[-–—~～至、&]\s*(?:(20\d{2})[./年-])?(?:(\d{1,2})[./月-])?(\d{1,2})(?![\d:.])/gu);
+  for (const [, firstYear, firstMonth, firstDay, lastYear, lastMonth, lastDay] of ranges) {
+    if ((!firstYear || Number(firstYear) === year) && Number(firstMonth) === month && Number(firstDay) === day
+      && (!lastYear || Number(lastYear) === nextYear) && Number(lastMonth || firstMonth) === nextMonth
+      && Number(lastDay) === nextDay) return true;
+  }
+  return false;
+}
+
 const scheduleName = (value) => /[\p{Letter}]/u.test(value) && value.length <= 70
   && !/^(?:L[I1L]VE|MEET|出演|出演时间|演出时间)$/iu.test(value)
   && !/\d{1,2}[:.=]\d{2}/u.test(value);
@@ -102,8 +115,12 @@ export function posterSuggestions(raw) {
     rows.push(padTime(match[1]) + '–' + padTime(match[2]) + ' ' + name);
   }
   const title = text.match(/(?:^|\n)\s*(?:活动名称|演出名称|TITLE)\s*[:：]\s*([^\n]{1,120})/i)?.[1]?.trim();
-  const venue = text.match(/(?:^|\n)[ \t]*(?:📍[ \t]*(?:(?:地[点址]|演出场地|活动地点)[ \t]*:[ \t]*)?|(?:演出地点|活动地点|演出场地|场地|场馆|地点|VENUE|LOCATION|PLACE)[ \t]*:[ \t]*)([^\n]{1,110})/i)?.[1]?.trim();
-  const address = text.match(/(?:^|\n)[ \t]*(?:📍[ \t]*)?(?:详细地址|演出地址|地址|ADDRESS|ADD)[ \t]*:[ \t]*([^\n]{1,120})/i)?.[1]?.trim();
+  let venue = text.match(/(?:^|\n)[ \t]*(?:📍[ \t]*(?:(?:地[点址]|演出地址|演出场地|活动地点)[ \t]*:[ \t]*)?|(?:演出地点|活动地点|演出场地|场地|场馆|地点|VENUE|LOCATION|PLACE)[ \t]*:[ \t]*)([^\n]{1,110})/i)?.[1]?.trim();
+  let address = text.match(/(?:^|\n)[ \t]*(?:📍[ \t]*)?(?:详细地址|演出地址|地址|ADDRESS|ADD)[ \t]*:[ \t]*([^\n]{1,120})/i)?.[1]?.trim();
+  if (venue && venue === address) {
+    const combined = venue.match(/^(.+?)\s*\(([^()]*[路街巷区号][^()]*)\)$/u);
+    if (combined) [, venue, address] = combined;
+  }
   const city = Object.keys(cities).find((key) => (venue || '').includes(cities[key]) || (address || '').includes(cities[key] + '市'));
   return {
     title, venue, address, city, date: posterDate(lines, text),

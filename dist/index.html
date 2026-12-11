@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d19">
-  <meta name="description" content="查北京、上海、广州、成都、西安、长沙每周的女地偶演出、场地和时间表。">
+  <meta name="description" content="查北京、上海、广州、成都、西安、长沙、重庆每周的女地偶演出、场地和时间表。">
   <title>周末地偶 · 演出日历</title>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
@@ -31,7 +31,7 @@
       <div class="hero-content">
         <p class="hero-date"><span data-icon="calendar"></span><span id="hero-date"></span></p>
         <h1 id="page-title">周末地偶<span>演出日历</span></h1>
-        <p class="hero-copy">北京、上海、广州、成都、西安、长沙的女地偶现场。<br class="mobile-break">查开演时间、场地和出演时间表。</p>
+        <p class="hero-copy">北京、上海、广州、成都、西安、长沙、重庆的女地偶现场。<br class="mobile-break">查开演时间、场地和出演时间表。</p>
       </div>
     </section>
 
@@ -63,18 +63,6 @@
 
   <footer class="shell footer"><button type="button" class="button quiet" id="sources"><span data-icon="link"></span>情报来源</button><span>时间采用北京时间 · 行前请查看主办最新公告</span></footer>
 
-  <dialog id="week-picker-dialog" aria-labelledby="week-picker-title">
-    <div class="dialog-shell">
-      <div class="dialog-heading"><h2 id="week-picker-title">跳到指定日期</h2></div>
-      <form id="week-picker-form" class="event-form">
-        <label>日期<input name="date" type="date" required></label>
-        <div class="form-actions">
-          <button id="week-picker-close" type="button" class="button quiet">取消</button>
-          <button type="submit" class="button primary">查看所在周</button>
-        </div>
-      </form>
-    </div>
-  </dialog>
   <dialog id="dialog" aria-labelledby="dialog-title">
     <div class="dialog-shell">
       <button id="close" class="square dialog-close" type="button" aria-label="关闭" autofocus><span data-icon="close"></span></button>
@@ -84,7 +72,7 @@
   <template id="editor">
     <div class="dialog-heading">
       <h2 id="dialog-title">添加活动</h2>
-      <p>补录女地偶演出，可以用秀动链接、海报或手动填写。</p>
+      <p>可用秀动或微博链接、海报补录女地偶演出，也可以手动填写。</p>
     </div>
     <form id="event-form" class="event-form">
       <div class="link-entry">
@@ -110,7 +98,7 @@
       <label>活动名称<input name="title" maxlength="160" required></label>
       <div class="form-grid">
         <label>城市<select name="city" required></select></label>
-        <label>日期<input name="date" type="date" required></label>
+        <div id="event-date-field"></div>
         <label>场地<input name="venue" maxlength="160"></label>
         <label>详细地址<input name="address" maxlength="220"></label>
         <label>入场<input name="doors" type="time"></label>
@@ -120,9 +108,31 @@
       <label>时间表<textarea rows="5" name="schedule" maxlength="9000" placeholder="13:00–13:20 团体名&#10;16:00–17:30 终演后特典"></textarea></label>
       <label>补充说明<input name="note" maxlength="600" placeholder="如演出顺序现场抽签决定"></label>
       <label class="attended-check"><input name="attended" type="checkbox">我已出席</label>
+      <section class="event-extra-days" aria-label="其他场次">
+        <div id="event-days"></div>
+        <button id="add-event-day" type="button" class="button outline"><span data-icon="plus"></span>同链接添加一天</button>
+      </section>
       <p id="save-message" class="form-message" role="status"></p>
       <div class="form-actions"><button type="button" id="cancel-edit" class="button quiet">取消</button><button type="submit" class="button primary">保存活动</button></div>
     </form>
+  </template>
+  <template id="editor-day">
+    <fieldset class="event-extra-day">
+      <legend>追加场次</legend>
+      <div class="form-grid">
+        <div data-extra-date></div>
+        <label>场地<input type="text" data-day-field="venue" maxlength="160"></label>
+        <label class="event-day-address">详细地址<input type="text" data-day-field="address" maxlength="220"></label>
+        <label>入场<input type="time" data-day-field="doors"></label>
+        <label>开演<input type="time" data-day-field="start"></label>
+        <label>演出结束<input type="time" data-day-field="end"></label>
+      </div>
+      <label>时间表<textarea rows="3" data-day-field="schedule" maxlength="9000" placeholder="13:00–13:20 团体名"></textarea></label>
+      <div class="event-extra-actions">
+        <label class="attended-check"><input data-day-field="attended" type="checkbox">我已出席</label>
+        <button type="button" data-remove-day class="button quiet">移除这一天</button>
+      </div>
+    </fieldset>
   </template>
 </body>
 </html>

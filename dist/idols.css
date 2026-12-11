@@ -56,7 +56,7 @@
 }
 
 .idol-directory { margin-top: 22px; }
-.idol-toolbar, .idol-filters, .idol-list-header, .idol-update { display: flex; align-items: center; }
+.idol-toolbar, .idol-filters, .idol-list-header { display: flex; align-items: center; }
 .idol-toolbar, .idol-filters { justify-content: space-between; gap: 12px; }
 .idol-toolbar {
   padding: 7px;
@@ -76,10 +76,7 @@
   color: var(--purple);
   background: #392751;
 }
-.idol-update { gap: 12px; flex: none; }
-.idol-update > span { font-size: .82rem; color: var(--subtle); }
-.idol-update .button { color: var(--purple); white-space: nowrap; }
-#idol-add { border-color: #654684; background: #312243; }
+#idol-add { flex: none; color: var(--purple); white-space: nowrap; border-color: #654684; background: #312243; }
 #idol-add:hover { background: #3c2a52; }
 .idol-filters { margin-top: 17px; }
 .idol-filters .city-buttons { margin-top: 0; }
@@ -87,6 +84,13 @@
 .idol-list-header { gap: 10px; margin: 22px 0 12px; }
 .idol-list-header h2 { font-size: 1.3rem; }
 #idol-result-count { color: var(--subtle); font-size: .87rem; font-variant-numeric: tabular-nums; }
+.idol-city-section + .idol-city-section { margin-top: clamp(22px, 3vw, 36px); }
+.idol-city-heading {
+  display: flex; align-items: baseline; gap: 9px; margin-bottom: 9px;
+  color: var(--purple); font-size: 1.12rem; font-weight: 700;
+}
+.idol-city-heading small { color: var(--subtle); font-size: .8rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.idol-city-heading::after { content: ""; flex: 1; align-self: center; border-block-start: 1px solid var(--border); }
 
 .idol-grid {
   display: grid;
@@ -255,8 +259,6 @@
   .idol-toolbar { padding: 5px; gap: 4px; }
   .idol-toolbar .button { min-height: 36px; padding-inline: 8px; font-size: .8rem; gap: 4px; }
   .idol-toolbar .icon { width: 14px; height: 14px; }
-  .idol-update { gap: 4px; }
-  .idol-update > span { display: none; }
   .idol-filters { gap: 9px; margin-top: 12px; }
   .idol-filters .city-button { padding-inline: 8px; font-size: .81rem; min-height: 34px; }
   .idol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -267,7 +269,7 @@
 }
 @media (max-width: 390px) {
   .idol-toolbar { flex-wrap: wrap; }
-  .idol-update { margin-left: auto; }
+  #idol-add { margin-inline-start: auto; }
   .idol-tab-count { padding-inline: 3px; }
   .idol-filters .city-button { padding-inline: 6px; gap: 3px; }
   .idol-toolbar .button { padding-inline: 5px; }

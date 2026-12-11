@@ -1,7 +1,7 @@
 import { cities } from './dates.mjs';
 import { amountInput, moneyCents } from './cheki-data.mjs';
 import { groupUrl } from './idol-data.mjs';
-import { $, api, button, element, hydrateIcons, link, post } from './ui.mjs';
+import { $, api, button, confirmAction, element, hydrateIcons, link, post, showFieldErrors } from './ui.mjs';
 
 const groupForm = $('manage-group-form');
 const memberForm = $('manage-member-form');
@@ -141,7 +141,8 @@ async function changeDeletion(deleted, groupId, memberId, trigger) {
 }
 
 async function purgeEntry(entry, trigger) {
-  if (saving || !window.confirm('彻底删除「' + entry.name + '」？这条记录将无法恢复。')) return;
+  if (saving || !await confirmAction({ title: '彻底删除偶像资料？', message: '将从回收站永久移除「' + entry.name + '」。',
+    confirmLabel: '彻底删除', danger: true })) return;
   saving = true;
   trigger.disabled = true;
   try {
@@ -438,6 +439,8 @@ for (const host of document.querySelectorAll('[data-weibo-lookup]')) {
   };
 }
 memberForm.querySelector('[data-read-pinned]').onclick = () => lookup(memberForm, 'member', true);
+showFieldErrors(groupForm);
+showFieldErrors(memberForm);
 hydrateIcons(document);
 for (const [key, name] of Object.entries(cities)) groupForm.elements.city.add(new Option(name, key));
 $('manage-search').oninput = renderPicker;

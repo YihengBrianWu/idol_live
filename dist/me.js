@@ -1,5 +1,5 @@
 import { cities, shortDate, todayInChina, weekday, weekdays, weekendOf } from './dates.mjs';
-import { $, api, button, element, hydrateIcons, iconElement, post } from './ui.mjs';
+import { $, api, button, confirmAction, element, hydrateIcons, iconElement, post } from './ui.mjs';
 import { chekiUrl } from './cheki-data.mjs';
 import { displayName, followChange, followedMembers, followLabels, followSelected, groupUrl, indexMembers } from './idol-data.mjs';
 
@@ -144,8 +144,9 @@ function renderDeletedEvents() {
     const purge = button('button quiet delete-permanently', '彻底删除');
     purge.dataset.recordAction = event.id + '/purge';
     purge.setAttribute('aria-label', '彻底删除 · ' + event.title);
-    purge.onclick = () => {
-      if (state.busy || !window.confirm('彻底删除「' + event.title + '」？这条活动将无法恢复。')) return;
+    purge.onclick = async () => {
+      if (state.busy || !await confirmAction({ title: '彻底删除活动？', message: '将永久移除「' + event.title + '」在 ' + event.date + ' 的记录。',
+        confirmLabel: '彻底删除', danger: true })) return;
       save('/api/trash/purge', { kind: 'event', id: event.id }, 'catalog', '已彻底删除活动。', purge);
     };
     return element('li', 'mine-deleted-row', element('span', '', element('strong', '', event.title),

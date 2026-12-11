@@ -89,7 +89,6 @@ h1, h2, h3, p, figure { margin: 0; }
 .week-label:hover { border-color: var(--border-hover); background: var(--surface-raised); }
 .week-range { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
 .week-range .icon { width: 15px; height: 15px; color: var(--purple); }
-#week-picker-dialog { width: min(390px, calc(100% - 28px)); }
 .week-label strong { font-size: 1rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #which-week { color: var(--purple); font-size: .8125rem; font-weight: 600; }
 #updated { color: var(--subtle); font-size: .8125rem; }
@@ -173,11 +172,64 @@ dialog {
 }
 dialog::backdrop { background: #09060ec4; }
 body:has(dialog[open]) { overflow: hidden; }
+.app-confirm {
+  width: min(410px, calc(100% - 26px)); padding: clamp(16px, 4vw, 24px);
+  border-top: 3px solid #ac86db;
+}
+.app-confirm:has(.confirm-danger) { border-top-color: #e991ab; }
+.app-confirm::backdrop { background: #09060e9e; }
+.app-confirm h2 { font-size: 1.22rem; line-height: 1.35; }
+.app-confirm p { margin-block: 7px 18px; color: var(--muted); overflow-wrap: anywhere; }
+.app-confirm .button { min-height: 42px; }
+.button.confirm-danger { background: #f1a4ba; color: #321924; }
+.button.confirm-danger:hover { background: #ffc2d0; }
 .dialog-shell { padding: 28px; position: relative; }
 .dialog-close { float: right; margin-left: 10px; }
 .dialog-heading { margin-bottom: 19px; min-height: 41px; }
 .dialog-heading h2 { font-size: clamp(1.35rem, 4vw, 1.85rem); line-height: 1.22; overflow-wrap: anywhere; }
 .dialog-heading p { color: var(--muted); margin-top: 7px; font-size: .935rem; }
+.date-field { display: grid; gap: 3px; min-width: 0; }
+.date-field-label { font-size: .875rem; color: var(--muted); }
+.date-trigger {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 7px;
+  min-width: 0; min-height: 43px; padding: 6px 9px; border: 1px solid var(--border-hover);
+  border-radius: 8px; background: #100c19; color: var(--muted); text-align: left; font-size: .91rem;
+}
+.date-trigger.has-value { color: var(--text); }
+.date-trigger:hover { border-color: #91688f; background: var(--surface-raised); }
+.date-trigger[aria-invalid="true"] { border-color: #e991ab; }
+.date-trigger [data-icon] { color: #e1b5d5; }
+.date-trigger [data-icon="right"] .icon { width: 14px; height: 14px; rotate: 90deg; }
+.date-value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.date-dialog { width: min(398px, calc(100% - 24px)); border-color: #674861; }
+.date-dialog .dialog-shell { padding: 17px; }
+.date-dialog .dialog-heading { min-height: 39px; margin-bottom: 10px; }
+.date-dialog .dialog-heading h2 { padding-top: 6px; font-size: 1.23rem; }
+.date-picker { display: grid; gap: 8px; clear: both; }
+.date-nav { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; align-items: center; gap: 5px; }
+.date-nav .square { min-height: 36px; width: 36px; }
+.date-nav-title { display: flex; align-items: center; justify-content: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.date-page-title { font-weight: 700; font-size: .98rem; }
+.date-dialog .date-nav .date-switch { min-height: 34px; padding-inline: 8px; color: #ffe8f6; }
+.date-switch::after {
+  content: ""; width: 6px; height: 6px; margin-top: -2px;
+  border-block-end: 1px solid; border-inline-end: 1px solid; rotate: 45deg; color: #dcb2d1;
+}
+.date-switch:hover { background: #35233d; }
+.date-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.date-days { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.date-weekday { text-align: center; padding-bottom: 3px; font-size: .74rem; color: var(--muted); }
+.date-cell {
+  min-width: 0; min-height: 38px; padding: 4px 1px; border: 1px solid transparent; border-radius: 7px;
+  background: var(--surface-raised); color: var(--text); font-weight: 650; font-size: .9rem; font-variant-numeric: tabular-nums;
+}
+.date-days .date-cell { min-height: 35px; }
+.date-cell[aria-current="date"] { border-color: #92668c; color: #ffd2ec; }
+.date-cell:hover { background: #402a47; }
+.date-cell[aria-pressed="true"] { border-color: #ffe2f4; background: #edb4dc; color: #2c122c; }
+.date-cell:focus-visible { outline-color: #f4c4e5; outline-offset: 1px; }
+.date-actions { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border); padding-top: 9px; }
+.date-now { margin-inline-start: auto; background: #35233d; color: #f4c6e2; }
 .detail-top { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; margin-top: 16px; }
 .detail-top.no-art { display: block; }
 .detail-top .poster-tile { width: 100px; height: 134px; }
@@ -225,7 +277,35 @@ body:has(dialog[open]) { overflow: hidden; }
   background-position: calc(100% - 16px) 52%, calc(100% - 11px) 52%;
   background-size: 5px 5px; background-repeat: no-repeat;
 }
+@supports (appearance: base-select) {
+  select:not([size], [multiple]), .event-form select:not([size], [multiple]) {
+    appearance: base-select; background-image: none; padding-inline-end: 10px;
+  }
+  select::picker(select) {
+    appearance: base-select; max-inline-size: min(420px, calc(100vw - 24px)); max-block-size: min(300px, 48dvh);
+    margin-block: 4px; padding: 4px; color: var(--text); background: var(--surface-raised);
+    border: 1px solid var(--border-hover); border-radius: 10px; box-shadow: 0 10px 30px #080610ba;
+  }
+  select::picker-icon { color: var(--purple); }
+  select:open::picker-icon { rotate: 180deg; }
+  select:not([size], [multiple]) option {
+    min-block-size: 35px; border-radius: 6px; padding: 6px 9px; white-space: normal; overflow-wrap: anywhere;
+  }
+  select:not([size], [multiple]) option:checked { color: var(--purple); background: #3a2a4e; }
+  select:not([size], [multiple]) option:is(:hover, :focus-visible) { background: #473455; color: var(--text); }
+}
+.event-form :is(input, select, textarea)[aria-invalid="true"]:invalid { border-color: #e991ab; }
+.field-error { color: #ffc2d0; font-size: .82rem; }
+.event-form :valid ~ .field-error { display: none; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 13px; }
+.event-extra-days, #event-days { display: grid; gap: 10px; }
+#event-days:empty { display: none; }
+.event-extra-days > .button { justify-self: start; }
+.event-extra-day { display: grid; gap: 9px; min-width: 0; margin: 0; padding: 9px 12px 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-raised); }
+.event-extra-day legend { color: var(--purple); padding-inline: 4px; font-size: .86rem; }
+.event-day-address { grid-column: 1 / -1; }
+.event-extra-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; align-items: center; }
+.event-extra-actions .attended-check { margin-top: 0; }
 .link-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
 .link-entry .button { min-height: 43px; color: var(--purple); }
 .event-form label.attended-check { display: flex; align-items: center; gap: 8px; margin-top: 1px; }

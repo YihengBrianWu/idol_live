@@ -1,8 +1,9 @@
-import { $, button, element, iconElement, post } from './ui.mjs';
-import { amountInput, categories, money, moneyCents, summarize } from './cheki-data.mjs';
+import { $, api, button, confirmAction, element, iconElement, post } from './ui.mjs';
+import { amountInput, categories, chekiNoteLimit, defaultChekiType, defaultChekiTypeName, money, moneyCents, summarize } from './cheki-data.mjs';
 import { todayInChina, validDate } from './dates.mjs';
 import { chekiTargetPicker } from './cheki-picker.mjs';
 import { chekiActivityPicker } from './cheki-activity.mjs';
+import { dateField } from './date-picker.mjs';
 
 export const field = (label, control) => element('label', '', label, control);
 
@@ -13,7 +14,7 @@ export function selectOptions(control, items, selected = '') {
 
 export const targetLabel = (target) => target.name + (target.groupName ? ' · ' + target.groupName : '');
 
-export function chekiEditor({ getData, saved, chooseTarget, chooseType }) {
+export function chekiEditor({ getData, saved, chooseType }) {
   const dialog = $('cheki-editor');
   const body = $('cheki-editor-body');
   let session;
@@ -24,18 +25,21 @@ export function chekiEditor({ getData, saved, chooseTarget, chooseType }) {
     }
   };
 
-  function canClose() {
-    return !session?.saving && (!session?.dirty || window.confirm('放弃这次未保存的拍立得记录？'));
-  }
-
-  function close() {
-    if (dialog.open && !canClose()) return false;
-    if (dialog.open) dialog.close();
+  async function close() {
+    if (!dialog.open) return true;
+    const draft = session;
+    if (draft?.saving) return false;
+    if (draft?.dirty && !await confirmAction({ title: '放弃拍立得修改？', message: '这次编辑的拍立得记录尚未保存。',
+      confirmLabel: '放弃修改', danger: true })) return false;
+    if (dialog.open && session === draft) dialog.close();
     return true;
   }
 
   $('cheki-editor-close').onclick = close;
-  dialog.addEventListener('cancel', (event) => { if (!canClose()) event.preventDefault(); });
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    void close();
+  });
   dialog.addEventListener('close', () => {
     if (!dialog.open) {
       window.removeEventListener('beforeunload', warn);
@@ -43,8 +47,8 @@ export function chekiEditor({ getData, saved, chooseTarget, chooseType }) {
     }
   });
 
-  function open({ batch = false, record, target, event, date, oneMore = false, kind: initialKind } = {}) {
-    if (dialog.open && !close()) return;
+  async function open({ batch = false, record, target, event, date, oneMore = false, kind: initialKind } = {}) {
+    if (dialog.open && !await close()) return;
     const data = getData();
     const editing = Boolean(record);
     const defaultKind = initialKind || data.targets.find(({ id }) => id === target)?.kind || 'personal';
@@ -53,17 +57,18 @@ export function chekiEditor({ getData, saved, chooseTarget, chooseType }) {
     $('cheki-editor-title').textContent = editing ? '编辑拍立得记录' : batch ? '批量记录' : '快速记一笔';
     const form = element('form', 'event-form');
     form.noValidate = true;
-    const dateInput = element('input', 'cheki-entry-date');
-    dateInput.type = 'date';
-    dateInput.required = true;
-    dateInput.value = record?.date || event?.date || date || todayInChina();
+    const dateInput = dateField('拍摄日期', { value: record?.date || event?.date || date || todayInChina(), onChange() {
+      draft.dirty = true;
+      activity.refresh();
+      paint();
+    } });
+    dateInput.node.classList.add('cheki-entry-date');
     const previousActivity = record?.activity || (event ? { id: event.id, name: event.title } : null);
     const activity = chekiActivityPicker({ events: data.events, initial: previousActivity, date: () => dateInput.value,
       onChange: (linked) => {
         draft.dirty = true;
         if (validDate(linked?.date)) dateInput.value = linked.date;
       } });
-    dateInput.addEventListener('input', activity.refresh);
 
     const rows = element('div', 'event-form');
     const message = element('p', 'form-message', oneMore ? '已加一张，请核对实付总额。' : '');
@@ -76,7 +81,7 @@ export function chekiEditor({ getData, saved, chooseTarget, chooseType }) {
     const actions = element('div', 'cheki-inline', cancel, save);
     const add = button('button outline', iconElement('plus'), '再记一笔');
     if (batch) add.onclick = () => addRow({}, true);
-    form.append(field('拍摄日期', dateInput), activity.node, rows, ...(batch ? [element('div', '', add)] : []),
+    form.append(dateInput.node, activity.node, rows, ...(batch ? [element('div', '', add)] : []),
       message, element('div', 'cheki-entry-footer', totals, actions));
     body.replaceChildren(form);
 
@@ -91,6 +96,7 @@ export function chekiEditor({ getData, saved, chooseTarget, chooseType }) {
       totals.textContent = (batch ? '本次新增 · ' : '') + '常规 ' + summary.regular + ' 张 · 特殊 ' + summary.special + ' 张 · ' +
         money(summary.amount) + (summary.pending ? ' · ' + summary.pending + ' 笔待补' : '');
       save.disabled = draft.saving || !records.length;
+      dateInput.trigger.disabled = draft.saving;
       form.setAttribute('aria-busy', String(draft.saving));
     };
 
@@ -110,10 +116,8 @@ export function chekiEditor({ getData, saved, chooseTarget, chooseType }) {
       let pricedGroup = '';
       let priceTouched = editing || oneMore;
       let autoPriced = false;
-      const addTarget = button('button outline', '新增偶像');
       const changed = () => { draft.dirty = true; paint(); };
       const targetPicker = chekiTargetPicker({
-        add: addTarget,
         onPick: (id, groupId) => {
           targetIds[category.value] = id;
           pricedGroup = groupId;
@@ -129,24 +133,18 @@ export function chekiEditor({ getData, saved, chooseTarget, chooseType }) {
       });
       const type = element('select');
       const addType = button('button quiet', '管理类型');
-      const typePicker = element('div', 'cheki-choices', field('自定义类型（选填）', type), addType);
+      const typePicker = element('div', 'cheki-choices', field('拍立得类型', type), addType);
 
       const refresh = (selectedType = type.value) => {
         const { targets, types } = getData();
         const selectedKind = category.value;
-        addTarget.textContent = selectedKind === 'group' ? '新增团体' : '新增偶像';
         targetPicker.update(selectedKind, targets, targetIds[selectedKind], participants);
-        selectOptions(type, [['', '不填写'], ...types.map(({ id, name }) => [id, name])], selectedType);
+        const standard = defaultChekiType(types) || { id: defaultChekiTypeName, name: defaultChekiTypeName };
+        const choices = [[standard.id, standard.name], ...types.filter(({ id }) => id !== standard.id).map(({ id, name }) => [id, name])];
+        selectOptions(type, choices, selectedType || standard.id);
         paintPrices();
       };
       category.onchange = () => refresh(type.value);
-      addTarget.onclick = () => chooseTarget(category.value === 'group' ? 'group' : 'personal', (created) => {
-        if (category.value === 'special') participants.add(created.id);
-        else targetIds[category.value] = created.id;
-        pricedGroup = '';
-        for (const row of draft.rows) row.refresh();
-        changed();
-      }, undefined, targetPicker.groupName());
       addType.onclick = () => chooseType((created) => {
         for (const row of draft.rows) row.refresh(row.line === line && created ? created.id : undefined);
         if (created) draft.dirty = true;
@@ -238,19 +236,23 @@ export function chekiEditor({ getData, saved, chooseTarget, chooseType }) {
         priceTouched = true;
         showPrice();
       };
-      refresh(initial.typeId || '');
+      const note = element('textarea');
+      note.rows = 2;
+      note.maxLength = chekiNoteLimit;
+      note.value = initial.note || '';
+      refresh(initial.typeId);
 
       const row = { line, legend, refresh, read() {
         const count = Number(quantity.value);
         const unitPrice = priceMode.value === 'unit' ? moneyCents(price.value) : null;
         const amount = priceMode.value === 'unit' ? unitPrice == null ? null : count * unitPrice : moneyCents(price.value);
         return { id, version: initial.version, date: dateInput.value, kind: category.value, targetId: targetIds[category.value] || null,
-          participantIds: [...participants], quantity: count, priceMode: priceMode.value, amount, unitPrice, typeId: type.value || null,
-          photos: initial.photos };
+          participantIds: [...participants], quantity: count, priceMode: priceMode.value, amount, unitPrice, typeId: type.value,
+          note: note.value, photos: initial.photos };
       } };
       line.append(field('记录分类', category), targetPicker.node, typePicker,
         element('div', 'cheki-numbers', element('div', '', element('p', 'cheki-muted', '张数'), stepper), field('金额方式', priceMode)),
-        field(priceLabel, price), presets);
+        field(priceLabel, price), presets, field('备注（选填）', note));
       if (batch) {
         const discard = button('button quiet', '移除此笔');
         discard.onclick = () => {
@@ -289,7 +291,8 @@ export function chekiEditor({ getData, saved, chooseTarget, chooseType }) {
       message.classList.add('error');
       if (!validDate(dateInput.value) || dateInput.value.startsWith('0000')) {
         message.textContent = '请选择有效的拍摄日期。';
-        dateInput.focus();
+        dateInput.trigger.setAttribute('aria-invalid', 'true');
+        dateInput.trigger.focus();
         return;
       }
       const attached = activity.value();
@@ -309,7 +312,15 @@ export function chekiEditor({ getData, saved, chooseTarget, chooseType }) {
       message.textContent = '正在保存…';
       paint();
       try {
+        const hasNote = entries.some(({ note }) => note.trim()) || Boolean(record?.note);
+        if (hasNote && !getData().supportsNotes && !(await api('/api/cheki')).supportsNotes) {
+          throw new Error('本地服务正在更新，备注已保留在表单里。请稍后再保存。');
+        }
         const result = await post('/api/cheki/records', { mode: editing ? 'edit' : 'create', entries });
+        const savedNotes = new Map(result.affected.map(({ id, note }) => [id, note || '']));
+        if (entries.some(({ id, note }) => savedNotes.get(id) !== note.trim().slice(0, chekiNoteLimit))) {
+          throw new Error('服务未确认保存备注，输入已保留。');
+        }
         draft.dirty = false;
         dialog.close();
         saved(result, dateInput.value, editing);

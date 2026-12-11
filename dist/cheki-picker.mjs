@@ -14,7 +14,7 @@ export function matchesChekiTarget(target, query, groupLabels = []) {
   return matchesChekiSearch(query, [target.name, ...(target.aliases || []), target.groupName, ...groupLabels]);
 }
 
-function pickerIndex(targets) {
+export function chekiTargetIndex(targets) {
   const groups = new Map(targets.filter(({ kind }) => kind === 'group').map((target) => [target.id, target]));
   const realGroups = [...groups.values()];
   const groupNames = new Map(realGroups.flatMap((group) => [group.name, ...(group.aliases || [])]
@@ -46,16 +46,102 @@ export function searchField(label, placeholder) {
   return { field, input, label: field.firstChild };
 }
 
-export function chekiTargetPicker({ add, onPick, onToggle }) {
+export function chekiMultiFilter({ label, placeholder, allLabel, selection, onChange }) {
+  const picked = element('span');
+  const summary = element('summary', 'cheki-picker-trigger', picked, iconElement('right'));
+  const search = searchField('', placeholder);
+  search.input.setAttribute('aria-label', placeholder);
+  const list = element('div', 'cheki-filter-options');
+  list.setAttribute('role', 'group');
+  list.setAttribute('aria-label', label + '选项');
+  const clear = button('button quiet', '清空');
+  clear.setAttribute('aria-label', '清空' + label + '选择');
+  const done = button('button outline', '完成');
+  const menu = element('div', 'cheki-filter-menu', search.field, list, element('div', 'cheki-filter-menu-actions', clear, done));
+  const dropdown = element('details', 'cheki-filter-choice', summary, menu);
+  const unavailable = element('p', 'cheki-filter-locked');
+  const node = element('div', 'cheki-filter-picker', element('span', 'cheki-field-label', label), dropdown, unavailable);
+  let options = [];
+
+  function updateSummary() {
+    const names = options.filter(({ id }) => selection.has(id)).map(({ name }) => name);
+    picked.textContent = names.join('、') || allLabel;
+    summary.title = picked.textContent;
+    summary.setAttribute('aria-label', label + '，' + picked.textContent);
+    clear.hidden = !names.length;
+  }
+
+  function paintOptions() {
+    const choices = options.filter((item) => matchesChekiTarget(item, search.input.value));
+    list.replaceChildren(...choices.map((item) => {
+      const check = element('input');
+      check.type = 'checkbox';
+      check.checked = selection.has(item.id);
+      check.onchange = () => {
+        if (check.checked) selection.add(item.id);
+        else selection.delete(item.id);
+        updateSummary();
+        onChange?.();
+      };
+      return element('label', 'cheki-filter-option', check, element('span', '', element('strong', '', item.name),
+        ...(item.groupName ? [element('small', '', item.groupName)] : [])));
+    }));
+    if (!choices.length) list.append(element('p', 'cheki-muted cheki-picker-empty', '没有匹配的' + label + '。'));
+    list.scrollTop = 0;
+  }
+
+  function close() {
+    dropdown.open = false;
+    summary.focus({ preventScroll: true });
+  }
+
+  search.input.oninput = paintOptions;
+  search.input.onkeydown = (event) => {
+    if (event.key === 'Enter' && !event.isComposing) event.preventDefault();
+  };
+  dropdown.addEventListener('toggle', () => {
+    if (!dropdown.open) return;
+    paintOptions();
+    search.input.focus({ preventScroll: true });
+  });
+  dropdown.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) dropdown.open = false;
+  });
+  dropdown.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !dropdown.open) return;
+    event.preventDefault();
+    close();
+  });
+  clear.onclick = () => {
+    selection.clear();
+    updateSummary();
+    paintOptions();
+    onChange?.();
+    search.input.focus({ preventScroll: true });
+  };
+  done.onclick = close;
+
+  return { node, update(items, hint = '') {
+    options = items;
+    dropdown.hidden = Boolean(hint);
+    unavailable.hidden = !hint;
+    unavailable.textContent = hint;
+    if (hint) dropdown.open = false;
+    updateSummary();
+    if (dropdown.open) paintOptions();
+  } };
+}
+
+export function chekiTargetPicker({ onPick, onToggle }) {
   let mode = 'personal';
   let selected = '';
   let people = new Set();
   let allTargets = new Map();
-  let index = pickerIndex([]);
+  let index = chekiTargetIndex([]);
   let groupId = '';
   let preference = 'all';
 
-  const caption = element('p', 'cheki-muted', '关联对象');
+  const caption = element('p', 'cheki-field-label', '关联对象');
   const summary = element('summary', 'cheki-picker-trigger');
   const groupSearch = searchField('搜索团体', '团名或简称');
   const nameSearch = searchField('搜索成员', '成员名或别名');
@@ -81,7 +167,7 @@ export function chekiTargetPicker({ add, onPick, onToggle }) {
   const details = element('details', 'cheki-target-select', summary,
     element('div', 'cheki-picker-body', filter,
       element('div', 'cheki-picker-toolbar', groupPanel, nameSearch.field), chosen, personResults));
-  const node = element('div', 'cheki-picker', element('div', 'cheki-picker-caption', caption, add), details);
+  const node = element('div', 'cheki-picker', caption, details);
 
   function paintGroups() {
     groupPanel.hidden = mode === 'group';
@@ -233,7 +319,7 @@ export function chekiTargetPicker({ add, onPick, onToggle }) {
     selected = current;
     people = new Set(participants);
     allTargets = new Map(targets.map((target) => [target.id, target]));
-    index = pickerIndex(targets);
+    index = chekiTargetIndex(targets);
     if (!index.groups.some(({ id }) => id === groupId)) groupId = '';
     caption.textContent = kind === 'special' ? '参与偶像（可多选）' : '关联对象';
     nameSearch.label.textContent = kind === 'group' ? '搜索团体' : '搜索成员';
@@ -243,5 +329,5 @@ export function chekiTargetPicker({ add, onPick, onToggle }) {
     paintResults();
   }
 
-  return { node, update, groupName: () => mode === 'group' ? '' : index.groups.find(({ id }) => id === groupId)?.name || '' };
+  return { node, update };
 }

@@ -299,6 +299,7 @@ const showStartArchives = {
   chengdu: ['/venue/4143462', '/host/20808093'],
   xian: ['/venue/7895738', '/artist/29123372', '/artist/24882541', '/artist/3182578', '/artist/18843982', '/artist/8451424'],
   changsha: ['/venue/4168511', '/venue/791735', '/host/15731024', '/artist/26339142', '/artist/24652712'],
+  chongqing: ['/venue/1982859', '/venue/1287588', '/artist/18059559'],
 };
 
 export async function collectHistory(weekend, city, currentRecords, knownActs, deadline) {
@@ -438,17 +439,20 @@ function parseShowStart(html, url) {
   }
   const start = text.match(/(?:\bSTART|开演(?:时间)?|演出开始|(?:^|\n)\s*演出(?=:))[ \t:/]*(\d{1,2}:\d{2})/i)?.[1].padStart(5, '0');
   const doors = text.match(/(?:\bOPEN|进场(?:时间)?|入场(?:时间)?)[ \t:/]*(\d{1,2}:\d{2})/i)?.[1].padStart(5, '0');
+  const twoDayTicket = /(?:双日|两日)\s*(?:通票|票|联票|VIP)/iu.test(detail);
+  const singleDayRange = parts?.[4] && Number(parts[1]) === Number(parts[4]) && Number(parts[2]) === Number(parts[5]);
   const images = distinct([poster, ...[...content.matchAll(/<img\b[^>]*src="([^"]+)"/gi)].map((match) => unescapeHtml(match[1]).split('?')[0])]).filter(isWeb);
   const links = linksIn(html);
   const people = links.filter(({ url: href }) => /^\/(?:artist|host)\/\d+/.test(href)).map(({ label }) => label);
   return {
     title, date, city, start, doors, venue: nuxtString(site, 'name'), address: nuxtString(site, 'address'),
     timeHint: !start && parts ? '秀动标注 ' + parts[3] + '，请核对入场与开演时间。' : '',
+    twoDayTicket, listedStart: parts?.[3], listedEnd: singleDayRange ? parts[6] : '',
     imageUrls: images.slice(0, 3), source: url, billText: [text, ...people].join('\n'),
   };
 }
 
-export async function readEventLink(value, suggestions, deadline) {
+export async function readEventLink(value, suggestions, deadline, readPost = readWeiboAnnouncement) {
   const url = await shortLink(allowedAddress(value), deadline);
   const show = /^(?:(?:www|wap|m)\.)?showstart\.com$/.test(url.hostname);
   if (show) {
@@ -460,10 +464,10 @@ export async function readEventLink(value, suggestions, deadline) {
   const id = postIdFromUrl(url);
   if (id) {
     const canonical = weiboPostUrl(id);
-    const { text, images } = await readWeiboAnnouncement(id, deadline || AbortSignal.timeout(8000));
+    const { text, images } = await readPost(id, deadline || AbortSignal.timeout(8000));
     const inferred = suggestions(text);
     const title = text.split('\n').map((line) => line.trim()).find((line) => line.length >= 5 && !/^#|^(?:转发|【情报|Live演出)/i.test(line));
-    const lineup = text.match(/(?:^|\n)\s*(?:参演|演出|出演)(?:团体|阵容|组合)\s*[:：]\s*([^\n]+)?/u)?.[1];
+    const lineup = text.match(/(?:^|\n)\s*(?:(?:参演|演出|出演)(?:团体|阵容|组合)|嘉宾)\s*[:：][ \t]*([^\n]+)/u)?.[1];
     const names = lineup?.split(/[／/、，,]/u).map((name) => name.trim().replace(/^@/, '')).filter(Boolean);
     return { ...inferred, title: inferred.title || title, source: canonical, imageUrls: images.slice(0, 3), lineup: names, billText: text };
   }

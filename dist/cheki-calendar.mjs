@@ -1,15 +1,6 @@
 import { button, element, iconElement } from './ui.mjs';
 import { money, summarize } from './cheki-data.mjs';
-import { addDays, weekday, weekdays } from './dates.mjs';
-
-export const validMonth = (month) => typeof month === 'string' && /^(?!0000)\d{4}-(?:0[1-9]|1[0-2])$/.test(month);
-
-function nearbyMonth(month, offset) {
-  const first = new Date(month + '-01T00:00:00Z');
-  first.setUTCMonth(first.getUTCMonth() + offset);
-  const value = first.toISOString().slice(0, 7);
-  return validMonth(value) ? value : '';
-}
+import { addDays, addMonths, weekday, weekdays } from './dates.mjs';
 
 export function chekiCalendar({ month, today, selected, days, dateTitle, onMonth, onDate, dayLink }) {
   const monthTitle = month.slice(0, 4) + ' 年 ' + Number(month.slice(5)) + ' 月';
@@ -17,7 +8,7 @@ export function chekiCalendar({ month, today, selected, days, dateTitle, onMonth
   const next = button('square', iconElement('right'));
   const props = [[previous, '上个月', -1], [next, '下个月', 1]];
   for (const [control, label, offset] of props) {
-    const value = nearbyMonth(month, offset);
+    const value = addMonths(month, offset);
     control.setAttribute('aria-label', label);
     control.title = label;
     control.disabled = !value;
@@ -58,7 +49,8 @@ export function chekiCalendar({ month, today, selected, days, dateTitle, onMonth
     const regular = total?.regular || 0;
     const special = total?.special || 0;
     const day = button('cheki-calendar-day' + (total ? ' has-records' : ''), element('strong', '', String(Number(date.slice(8)))),
-      ...(regular ? [element('span', 'cheki-calendar-count', regular + ' 张')] : []),
+      ...(regular ? [element('span', 'cheki-calendar-count', element('strong', '', String(regular)),
+        element('span', 'cheki-calendar-unit', '张'))] : []),
       ...(special ? [element('span', 'cheki-calendar-special', '特殊 ' + special)] : []));
     day.setAttribute('aria-label', dateTitle(date) + (total ? '，常规 ' + regular + ' 张，特殊 ' + special + ' 张' : '，无记录'));
     if (date === today) day.setAttribute('aria-current', 'date');
