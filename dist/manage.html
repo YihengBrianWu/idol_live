@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d19">
+  <title>资料管理 · 周末地偶</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/manage.css">
+  <script type="module" src="/manage.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#manage-main">跳到资料管理</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="周末地偶首页">
+        <span class="brand-logo" data-icon="sparkle"></span><span>周末地偶</span>
+      </a>
+      <nav class="header-actions" aria-label="主导航">
+        <a class="button quiet" href="/"><span data-icon="calendar"></span>演出日历</a>
+        <a class="button quiet" href="/idols"><span data-icon="users"></span>团体图鉴</a>
+        <a class="button quiet" href="/cheki"><span data-icon="camera"></span>拍立得</a>
+        <a class="button quiet" href="/me"><span data-icon="user"></span>我的</a>
+      </nav>
+    </div>
+  </header>
+  <main id="manage-main" class="shell manage-shell">
+    <h1>资料管理</h1>
+    <p id="manage-notice" class="notice" role="status" hidden></p>
+    <div id="manage-layout" class="manage-layout" hidden>
+      <aside class="manage-panel manage-picker" aria-label="选择团体">
+        <button id="manage-new-group" class="button outline" type="button"><span data-icon="plus"></span>新增女地偶团体</button>
+        <label>搜索团体<input id="manage-search" type="search" placeholder="团名、简称或城市"></label>
+        <label>已收录团体<select id="manage-groups" size="12"></select></label>
+        <details id="manage-trash" hidden>
+          <summary>已删除 <span id="manage-trash-count"></span></summary>
+          <ul id="manage-trash-list" class="manage-trash-list"></ul>
+        </details>
+      </aside>
+      <div class="manage-editors">
+        <section class="manage-panel" aria-labelledby="manage-group-title">
+          <div class="manage-heading">
+            <h2 id="manage-group-title">团体资料</h2>
+            <a id="manage-view" class="button quiet" href="/idols">在图鉴查看</a>
+          </div>
+          <form id="manage-group-form" class="event-form">
+            <div data-weibo-lookup="group"></div>
+            <div class="form-grid">
+              <label>团体全名<input type="text" name="name" maxlength="90" required></label>
+              <label>城市<select name="city" required></select></label>
+              <label>简称或别名<input type="text" name="aliases" placeholder="用逗号或顿号隔开"></label>
+              <label>团体官博<input type="url" name="official" placeholder="https://weibo.com/…"></label>
+              <label>成员名单来源<input type="url" name="url" placeholder="官博置顶或成员公告"></label>
+              <label>封面来源<input type="url" name="coverSource" placeholder="微博或秀动链接"></label>
+              <label>特典券单价（元／张）<input type="text" name="chekiUnitPrice" inputmode="decimal" placeholder="可留空"></label>
+            </div>
+            <div class="manage-photo">
+              <img id="manage-cover" alt="当前团体封面" hidden>
+              <label>上传团体封面<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+            </div>
+            <div class="form-actions manage-form-actions">
+              <button id="manage-delete-group" class="button quiet manage-delete" type="button" hidden>删除团体</button>
+              <button class="button primary" type="submit">保存团体</button>
+            </div>
+          </form>
+        </section>
+        <section id="manage-members" class="manage-panel" aria-labelledby="manage-member-title">
+          <div class="manage-heading">
+            <h2 id="manage-member-title">成员资料</h2>
+            <button id="manage-new-member" class="button outline" type="button"><span data-icon="plus"></span>新增成员</button>
+          </div>
+          <form id="manage-member-form" class="event-form">
+            <label>选择成员<select id="manage-member-select" name="member" aria-label="选择成员"></select></label>
+            <div class="link-entry">
+              <label>成员微博<input type="url" name="official" placeholder="https://weibo.com/…"></label>
+              <button class="button outline" type="button" data-read-pinned>从置顶选图</button>
+            </div>
+            <div data-weibo-lookup="member"></div>
+            <div class="form-grid">
+              <label>成员名称<input type="text" name="name" maxlength="90" required></label>
+              <label>简称或别名<input type="text" name="aliases" placeholder="用逗号或顿号隔开"></label>
+              <label>照片来源<input type="url" name="portraitSource" placeholder="微博或秀动链接"></label>
+              <label>应援色<input type="text" name="color" maxlength="20"></label>
+              <label>代表表情<input type="text" name="emoji" maxlength="24" placeholder="例如 🪸"></label>
+              <label>公开身份<input type="text" name="role" maxlength="40" placeholder="例如研修生"></label>
+            </div>
+            <div class="manage-photo manage-member-photo">
+              <figure id="manage-portrait-frame" hidden>
+                <img id="manage-portrait" alt="当前成员照片" hidden>
+                <div id="manage-portrait-preview" hidden></div>
+                <a id="manage-portrait-full" target="_blank" rel="noopener noreferrer" hidden>查看原图</a>
+              </figure>
+              <label>上传成员照片<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+            </div>
+            <div class="form-actions manage-form-actions">
+              <button id="manage-delete-member" class="button quiet manage-delete" type="button" hidden>删除成员</button>
+              <button class="button primary" type="submit">保存成员</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <template id="weibo-lookup-template">
+    <div class="manage-lookup-input link-entry">
+      <label>置顶微博链接<input type="text" name="weiboLink" inputmode="url" placeholder="粘贴微博正文链接或分享文字"></label>
+      <button class="button outline" type="button" data-read-weibo>读取微博</button>
+    </div>
+    <div class="manage-lookup-result" data-weibo-preview></div>
+  </template>
+</body>
+</html>
