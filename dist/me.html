@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d19">
+  <title>我的 · 周末地偶</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/me.css">
+  <script type="module" src="/me.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#records">跳到我的记录</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="周末地偶首页">
+        <span class="brand-logo" data-icon="sparkle"></span><span>周末地偶</span>
+      </a>
+      <nav class="header-actions" aria-label="主导航">
+        <a class="button quiet" href="/"><span data-icon="calendar"></span>演出日历</a>
+        <a class="button quiet" href="/idols"><span data-icon="users"></span>团体图鉴</a>
+        <a class="button quiet" href="/cheki"><span data-icon="camera"></span>拍立得</a>
+        <a class="button outline" href="/me" aria-current="page"><span data-icon="user"></span>我的</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="mine-hero" aria-labelledby="mine-headline">
+      <div class="mine-identity">
+        <span class="mine-avatar" data-icon="user"></span>
+        <div>
+          <h1 id="mine-headline">我的地偶记录</h1>
+          <p>出席和关注记录保存在本机。</p>
+        </div>
+      </div>
+      <div class="mine-row-actions">
+        <a class="button quiet" href="/manage">资料管理</a>
+        <a class="button outline" href="/?add=history"><span data-icon="plus"></span>补录历史演出</a>
+      </div>
+    </section>
+    <section id="records" class="mine-records" aria-label="我的记录">
+      <div id="mine-tabs" class="mine-tabs" role="group" aria-label="查看记录"></div>
+      <p id="mine-notice" class="notice" role="status" hidden></p>
+      <div id="mine-list" aria-busy="true"><p class="empty">正在读取本地记录…</p></div>
+      <details id="mine-trash" class="mine-trash" hidden>
+        <summary>已删除活动 <span id="mine-trash-count"></span></summary>
+        <ul id="mine-trash-list" class="mine-list"></ul>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

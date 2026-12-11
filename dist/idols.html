@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d19">
+  <meta name="description" content="搜索北京、上海、广州、成都、西安、长沙的女地偶团体和成员，记录你的团推、推和好感。">
+  <title>团体图鉴 · 周末地偶</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/idols.css">
+  <script type="module" src="/idols.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#directory">跳到团体列表</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="周末地偶首页">
+        <span class="brand-logo" data-icon="sparkle"></span><span>周末地偶</span>
+      </a>
+      <nav class="header-actions" aria-label="主导航">
+        <a class="button quiet" href="/"><span data-icon="calendar"></span>演出日历</a>
+        <a class="button outline" href="/idols" aria-current="page"><span data-icon="users"></span>团体图鉴</a>
+        <a class="button quiet" href="/cheki"><span data-icon="camera"></span>拍立得</a>
+        <a class="button quiet" href="/me"><span data-icon="user"></span>我的</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="idol-hero" aria-labelledby="page-title">
+      <div id="idol-hero-art" class="idol-hero-art" aria-hidden="true"></div>
+      <div class="idol-hero-copy">
+        <h1 id="page-title">团体图鉴</h1>
+        <p>北京、上海、广州、成都、西安、长沙的女地偶团体与成员。</p>
+        <p id="idol-summary" class="idol-summary" hidden></p>
+      </div>
+    </section>
+
+    <section id="directory" class="idol-directory" aria-label="浏览团体与关注">
+      <div class="idol-toolbar">
+        <div class="idol-tabs" role="group" aria-label="切换显示">
+          <button type="button" id="all-groups" class="button" aria-pressed="true">全部团体</button>
+          <button type="button" id="saved-groups" class="button" aria-pressed="false"><span data-icon="heart"></span>我的关注<span id="saved-count" class="idol-tab-count" hidden></span></button>
+        </div>
+        <div class="idol-update">
+          <span id="idol-updated"></span>
+          <a id="idol-add" class="button outline" href="/manage?new=group"><span data-icon="plus"></span>新增团体</a>
+          <button type="button" id="idol-refresh" class="button outline"><span data-icon="refresh"></span>刷新团体</button>
+        </div>
+      </div>
+      <div class="idol-filters">
+        <div id="idol-cities" class="city-buttons" role="group" aria-label="按城市筛选"></div>
+        <label class="search idol-search"><span data-icon="search"></span><input id="idol-search" type="search" enterkeyhint="search" placeholder="搜索团名、成员名或别名" aria-label="搜索团名、成员名或别名"></label>
+      </div>
+      <p id="idol-notice" class="notice" role="status" hidden></p>
+      <div class="idol-list-header">
+        <h2 id="idol-list-title">全部团体</h2>
+        <span id="idol-result-count" aria-live="polite"></span>
+      </div>
+      <div id="idol-results" aria-busy="true"><p class="empty">正在读取本地资料…</p></div>
+      <div class="idol-more" id="idol-more" hidden><button class="button outline" type="button" id="idol-more-button">显示更多团体</button></div>
+    </section>
+  </main>
+
+  <footer class="shell footer idol-footer">
+    <div><a id="idol-board" class="button quiet" href="https://weibo.com/2/detail/5308924492256939" target="_blank" rel="noopener noreferrer"><span data-icon="link"></span>揭示板团体索引</a></div>
+    <span>阵容以各团官博为准</span>
+  </footer>
+
+  <dialog id="idol-dialog" aria-labelledby="idol-dialog-title">
+    <div class="dialog-shell">
+      <button id="idol-close" class="square dialog-close" type="button" aria-label="关闭" autofocus><span data-icon="close"></span></button>
+      <div id="idol-dialog-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>

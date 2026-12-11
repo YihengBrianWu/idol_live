@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d19">
+  <meta name="description" content="查北京、上海、广州、成都、西安、长沙每周的女地偶演出、场地和时间表。">
+  <title>周末地偶 · 演出日历</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#events">跳到演出列表</a>
+  <header class="site-header calendar-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="周末地偶首页">
+        <span class="brand-logo" data-icon="sparkle"></span><span>周末地偶</span>
+      </a>
+      <nav class="header-actions" aria-label="主导航">
+        <a class="button outline" href="/" aria-current="page"><span data-icon="calendar"></span>演出日历</a>
+        <a class="button quiet" href="/idols"><span data-icon="users"></span>团体图鉴</a>
+        <a class="button quiet" href="/cheki"><span data-icon="camera"></span>拍立得</a>
+        <a class="button quiet" href="/me"><span data-icon="user"></span>我的</a>
+        <button type="button" class="button outline" id="add"><span data-icon="plus"></span>添加活动</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <p class="hero-date"><span data-icon="calendar"></span><span id="hero-date"></span></p>
+        <h1 id="page-title">周末地偶<span>演出日历</span></h1>
+        <p class="hero-copy">北京、上海、广州、成都、西安、长沙的女地偶现场。<br class="mobile-break">查开演时间、场地和出演时间表。</p>
+      </div>
+    </section>
+
+    <section id="events" class="calendar" aria-labelledby="events-heading">
+      <div class="week-toolbar">
+        <div class="week-selector" aria-label="选择周次">
+          <button type="button" class="square" id="previous" aria-label="上一周" title="上一周"><span data-icon="left"></span></button>
+          <button type="button" class="week-label" id="week-picker" aria-haspopup="dialog" aria-label="选择日期跳到所在周" title="选择日期">
+            <span id="which-week"></span>
+            <span class="week-range"><strong id="week-range"></strong><span data-icon="calendar"></span></span>
+          </button>
+          <button type="button" class="square" id="next" aria-label="下一周" title="下一周"><span data-icon="right"></span></button>
+          <button type="button" class="button quiet today" id="today">回到本周</button>
+        </div>
+        <div class="update">
+          <span id="updated"></span>
+          <button type="button" class="button outline" id="refresh"><span data-icon="refresh"></span><span id="refresh-label">刷新活动</span></button>
+        </div>
+      </div>
+      <div class="list-header">
+        <h2 id="events-heading">演出安排 <span id="result-count"></span></h2>
+        <label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="搜索演出、团体或场地" placeholder="搜索演出、团体或场地"></label>
+      </div>
+      <div id="city-buttons" class="city-buttons" role="group" aria-label="按城市筛选"></div>
+      <p class="notice" id="notice" role="status" hidden></p>
+      <div id="event-list" aria-busy="true"><p class="empty">正在读取本地活动…</p></div>
+    </section>
+  </main>
+
+  <footer class="shell footer"><button type="button" class="button quiet" id="sources"><span data-icon="link"></span>情报来源</button><span>时间采用北京时间 · 行前请查看主办最新公告</span></footer>
+
+  <dialog id="week-picker-dialog" aria-labelledby="week-picker-title">
+    <div class="dialog-shell">
+      <div class="dialog-heading"><h2 id="week-picker-title">跳到指定日期</h2></div>
+      <form id="week-picker-form" class="event-form">
+        <label>日期<input name="date" type="date" required></label>
+        <div class="form-actions">
+          <button id="week-picker-close" type="button" class="button quiet">取消</button>
+          <button type="submit" class="button primary">查看所在周</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <button id="close" class="square dialog-close" type="button" aria-label="关闭" autofocus><span data-icon="close"></span></button>
+      <div id="dialog-body"></div>
+    </div>
+  </dialog>
+  <template id="editor">
+    <div class="dialog-heading">
+      <h2 id="dialog-title">添加活动</h2>
+      <p>补录女地偶演出，可以用秀动链接、海报或手动填写。</p>
+    </div>
+    <form id="event-form" class="event-form">
+      <div class="link-entry">
+        <label>活动公告链接<input name="source" type="url" maxlength="500" placeholder="微博公告或秀动演出详情链接"></label>
+        <button id="read-link" type="button" class="button outline"><span data-icon="link"></span>从链接读取</button>
+      </div>
+      <label class="upload">
+        <span data-icon="scan"></span>
+        <span><strong>选择海报图片</strong><small>最多 3 张 JPG、PNG 或 WebP</small></span>
+        <input name="posters" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      </label>
+      <div id="editor-posters" class="editor-posters" hidden></div>
+      <div class="ai-ocr-controls">
+        <button id="ai-ocr" class="button outline" type="button" disabled><span data-icon="sparkle"></span>AI 识别海报</button>
+        <small id="ai-ocr-info"></small>
+      </div>
+      <p id="ocr-message" class="form-message" role="status"></p>
+      <details id="ocr-details" hidden><summary>查看 OCR 原文</summary><pre id="ocr-text"></pre></details>
+      <section id="ai-ocr-preview" class="ai-ocr-preview" aria-labelledby="ai-ocr-title" hidden>
+        <div class="section-row"><h3 id="ai-ocr-title">AI 识别草稿</h3><button id="ai-ocr-apply" type="button" class="button outline">填入表单</button></div>
+        <div id="ai-ocr-fields"></div>
+      </section>
+      <label>活动名称<input name="title" maxlength="160" required></label>
+      <div class="form-grid">
+        <label>城市<select name="city" required></select></label>
+        <label>日期<input name="date" type="date" required></label>
+        <label>场地<input name="venue" maxlength="160"></label>
+        <label>详细地址<input name="address" maxlength="220"></label>
+        <label>入场<input name="doors" type="time"></label>
+        <label>开演<input name="start" type="time"></label>
+        <label>演出结束<input name="end" type="time"></label>
+      </div>
+      <label>时间表<textarea rows="5" name="schedule" maxlength="9000" placeholder="13:00–13:20 团体名&#10;16:00–17:30 终演后特典"></textarea></label>
+      <label>补充说明<input name="note" maxlength="600" placeholder="如演出顺序现场抽签决定"></label>
+      <label class="attended-check"><input name="attended" type="checkbox">我已出席</label>
+      <p id="save-message" class="form-message" role="status"></p>
+      <div class="form-actions"><button type="button" id="cancel-edit" class="button quiet">取消</button><button type="submit" class="button primary">保存活动</button></div>
+    </form>
+  </template>
+</body>
+</html>

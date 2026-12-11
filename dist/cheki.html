@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" class="cheki-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d19">
+  <title>拍立得日记 · 周末地偶</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/cheki.css">
+  <script type="module" src="/cheki.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#cheki-main">跳到拍立得日记</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="周末地偶首页">
+        <span class="brand-logo" data-icon="sparkle"></span><span>周末地偶</span>
+      </a>
+      <nav class="header-actions" aria-label="主导航">
+        <a class="button quiet" href="/"><span data-icon="calendar"></span>演出日历</a>
+        <a class="button quiet" href="/idols"><span data-icon="users"></span>团体图鉴</a>
+        <a class="button outline" href="/cheki" aria-current="page"><span data-icon="camera"></span>拍立得</a>
+        <a class="button quiet" href="/me"><span data-icon="user"></span>我的</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell cheki-main" id="cheki-main">
+    <div class="cheki-top">
+      <h1>拍立得日记</h1>
+      <a class="button outline" href="/cheki?view=data" data-cheki-link id="cheki-data-link">数据管理</a>
+    </div>
+    <nav class="cheki-tabs" aria-label="拍立得日记导航">
+      <a class="button quiet" href="/cheki" data-cheki-link data-view="diary"><span data-icon="calendar"></span>日记</a>
+      <a class="button quiet" href="/cheki?view=idols" data-cheki-link data-view="idols"><span data-icon="users"></span>偶像</a>
+      <a class="button quiet" href="/cheki?view=stats" data-cheki-link data-view="stats"><span data-icon="chart"></span>统计</a>
+    </nav>
+    <div class="notice cheki-notice" id="cheki-notice" role="status" hidden></div>
+    <div id="cheki-content" aria-busy="true"><p class="empty">正在读取本地拍立得记录…</p></div>
+  </main>
+  <div class="cheki-entry-actions" id="cheki-entry-actions" aria-label="添加拍立得记录" hidden>
+    <button class="button outline" type="button" id="cheki-batch">批量记录</button>
+    <button class="button cheki-primary" type="button" id="cheki-quick"><span data-icon="plus"></span>快速记一笔</button>
+  </div>
+  <dialog class="cheki-editor" id="cheki-editor" aria-labelledby="cheki-editor-title">
+    <div class="dialog-shell">
+      <button class="square dialog-close" type="button" id="cheki-editor-close" aria-label="关闭录入"><span data-icon="close"></span></button>
+      <div class="dialog-heading"><h2 id="cheki-editor-title"></h2></div>
+      <div id="cheki-editor-body"></div>
+    </div>
+  </dialog>
+  <dialog class="cheki-panel" id="cheki-panel" aria-labelledby="cheki-panel-title">
+    <div class="dialog-shell">
+      <button class="square dialog-close" type="button" id="cheki-panel-close" aria-label="关闭"><span data-icon="close"></span></button>
+      <div class="dialog-heading"><h2 id="cheki-panel-title"></h2></div>
+      <div id="cheki-panel-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,188 @@
+.cheki-page { min-width: 0; }
+.cheki-main { max-width: 1020px; padding: 30px 0 110px; }
+.cheki-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 17px; }
+.cheki-top h1 { font-size: clamp(1.65rem, 4vw, 2.25rem); letter-spacing: .02em; }
+.cheki-tabs { display: flex; gap: 6px; background: var(--surface); padding: 6px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 18px; }
+.cheki-tabs .button { min-width: 86px; min-height: 42px; }
+.cheki-tabs [aria-current="page"], .cheki-switches [aria-current="page"] { background: #3b2744; color: #f5c4de; border-color: #57375d; }
+.cheki-main :is(h2,h3) { line-height: 1.28; }
+.cheki-main h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); }
+.cheki-main h3 { font-size: 1.06rem; }
+.cheki-add-row, .cheki-section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 24px 0 11px; }
+.cheki-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; }
+.cheki-muted { color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
+.cheki-metrics { padding: 20px; border: 1px solid #57405c; border-radius: 16px; background: linear-gradient(122deg, #352038, #1b1427 74%); }
+.cheki-metrics dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.cheki-metrics dl > div { display: flex; flex-direction: column; min-width: 0; padding: 10px; border-radius: 8px; background: #160e2075; }
+.cheki-metrics dd { order: -1; margin: 0; color: #fff1f8; font: 730 clamp(1.06rem, 3.4vw, 1.65rem)/1.3 var(--latin); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cheki-metrics dt { margin-top: 4px; color: #dfc0d7; font-size: .81rem; }
+.cheki-highlight { color: #ffd0a8; }
+.cheki-list { list-style: none; display: grid; gap: 8px; padding: 0; margin: 0; }
+.cheki-card { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); overflow-wrap: anywhere; }
+a.cheki-card:hover { border-color: #6f4e75; background: var(--surface-raised); }
+.cheki-card strong { font-size: 1rem; }
+.cheki-card h3 + p, .cheki-card strong + p { margin-top: 3px; }
+.cheki-card time { color: #ffe7f4; font-weight: 690; }
+.cheki-card-body { min-width: 0; }
+.cheki-card-values { flex: none; text-align: right; }
+.cheki-card-values span { display: block; }
+.cheki-record { align-items: flex-start; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.cheki-record-actions { grid-column: 1 / -1; }
+.cheki-row-media { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.cheki-mini-photo { padding: 0; border: 1px solid var(--border); background: #09060e; border-radius: 6px; overflow: hidden; }
+.cheki-mini-photo img { display: block; width: 43px; height: 48px; object-fit: cover; }
+.cheki-switches { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.cheki-target-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cheki-target-info { display: flex; gap: 9px; align-items: center; min-width: 0; }
+.cheki-avatar { position: relative; flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; overflow: hidden; color: #edbcdb; background: #331e43; }
+.cheki-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cheki-empty { display: grid; gap: 7px; justify-items: start; text-align: left; min-height: 98px; }
+.cheki-panel :is(input,select), .cheki-editor :is(input,select), .cheki-main :is(input,select) { max-width: 100%; min-height: 42px; }
+.cheki-main .cheki-input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-hover); background: var(--bg); }
+.cheki-input[type="file"] { color: var(--muted); }
+.cheki-filter { padding: 12px; margin: 12px 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.cheki-filter-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 9px 0; }
+.cheki-pending-message { margin-top: 6px; color: #ffd0a8; font-size: .87rem; }
+.cheki-chart { display: grid; gap: 8px; }
+.cheki-chart a { display: grid; grid-template-columns: minmax(76px, auto) 1fr auto; gap: 9px; align-items: center; font-size: .83rem; }
+.cheki-chart meter { width: 100%; height: 16px; }
+.cheki-chart meter::-webkit-meter-bar { background: #271e35; border: 0; }
+.cheki-chart meter::-webkit-meter-optimum-value { background: #db98c6; }
+.cheki-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.cheki-table :is(th,td) { padding: 8px; text-align: left; overflow-wrap: anywhere; border-bottom: 1px solid var(--border); }
+.cheki-table td:not(:first-child) { font-variant-numeric: tabular-nums; }
+.cheki-full-photo { display: block; max-width: 100%; max-height: 62vh; object-fit: contain; margin: 8px auto 14px; }
+.cheki-notice {
+  position: fixed; z-index: 4; inset-inline-start: max(15px, calc((100vw - 1020px) / 2)); bottom: max(14px, env(safe-area-inset-bottom));
+  width: min(400px, calc(100vw - 30px)); display: flex; align-items: center; justify-content: space-between;
+  gap: 5px 12px; flex-wrap: wrap; padding: 8px 10px 8px 12px; margin: 0; border: 1px solid var(--border-hover);
+  box-shadow: 0 8px 26px #08050fb0;
+}
+.cheki-notice .cheki-inline { gap: 3px; }
+.cheki-notice .button { min-height: 34px; }
+.cheki-notice .square { width: 34px; min-height: 34px; }
+.cheki-settings { padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); display: grid; gap: 10px; margin-top: 12px; }
+.cheki-settings label { display: grid; gap: 4px; }
+.cheki-settings .cheki-inline { align-items: flex-start; }
+.cheki-restore-summary { display: grid; gap: 6px; margin-bottom: 12px; }
+.cheki-entry-actions { position: fixed; z-index: 3; bottom: max(14px, env(safe-area-inset-bottom)); right: max(15px, calc((100vw - 1020px) / 2)); display: flex; padding: 7px; gap: 7px; border: 1px solid #65446c; border-radius: 13px; background: #1a1226; box-shadow: 0 7px 30px #08050fb0; }
+.cheki-entry-actions .button, .cheki-editor .button, .cheki-panel .button { min-height: 44px; }
+.cheki-primary { background: #f0b5d7; color: #30162d; }
+.cheki-primary:hover { background: #ffd4eb; }
+.cheki-editor { width: min(720px, calc(100% - 24px)); }
+.cheki-editor .dialog-heading { margin-bottom: 9px; }
+.cheki-editor .event-form { gap: 10px; }
+.cheki-editor .cheki-entry-date { max-width: 230px; }
+.cheki-options { border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; }
+.cheki-options[open] summary { margin-bottom: 6px; }
+.cheki-options summary { min-height: 29px; }
+.cheki-activity-section { display: grid; gap: 7px; min-width: 0; }
+.cheki-activity-current {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 10px;
+  padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface);
+}
+.cheki-activity-current > div:first-child { min-width: 0; flex: 1 1 215px; overflow-wrap: anywhere; }
+.cheki-activity-current strong { display: block; line-height: 1.4; }
+.cheki-activity-current .button { min-height: 40px; }
+.cheki-activity .cheki-choices .button { min-height: 42px; }
+.cheki-activity-empty { padding: 6px 2px; }
+.cheki-fields { display: grid; gap: 9px; border: 1px solid var(--border); background: #22182c; border-radius: 10px; padding: 11px; min-width: 0; margin: 0; }
+.cheki-fields legend { color: #f1c6df; padding-inline: 5px; }
+.cheki-choices { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px; }
+.cheki-numbers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9px; }
+.cheki-stepper { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 3px; }
+.cheki-stepper .square { width: 40px; min-height: 42px; }
+.cheki-stepper input { text-align: center; padding-inline: 2px !important; appearance: textfield; }
+.cheki-stepper input::-webkit-inner-spin-button { appearance: none; }
+.cheki-picker { min-width: 0; }
+.cheki-picker-caption, .cheki-picker-trigger { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.cheki-picker-caption .button { min-height: 36px; }
+.cheki-target-select { background: #100c19; border: 1px solid var(--border-hover); border-radius: 8px; }
+.cheki-picker-trigger { min-height: 42px; padding: 5px 10px; color: var(--text); overflow-wrap: anywhere; }
+.cheki-picker-trigger::-webkit-details-marker { display: none; }
+.cheki-target-select[open] > summary .icon, .cheki-group-picker[open] > summary .icon { transform: rotate(90deg); }
+.cheki-picker-trigger .icon { flex: none; }
+.cheki-picker-body { display: grid; gap: 11px; padding: 11px; border-top: 1px solid var(--border); }
+.cheki-preference-filter { display: flex; gap: 3px; width: fit-content; max-width: 100%; padding: 3px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
+.cheki-preference-button { appearance: none; display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 34px; padding: 4px 9px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--muted); font-size: .84rem; }
+.cheki-preference-button:hover { color: var(--text); background: var(--surface-raised); }
+.cheki-preference-button[aria-pressed="true"] { color: #ffe1f0; background: #38243e; border-color: #65446c; }
+.cheki-preference-button small { color: inherit; opacity: .8; font-variant-numeric: tabular-nums; }
+.cheki-picker-toolbar { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 9px; align-items: end; }
+.cheki-picker-toolbar:has(> [hidden]) { grid-template-columns: minmax(0, 1fr); }
+.cheki-picker-filter { display: grid; align-content: start; gap: 5px; min-width: 0; }
+.cheki-field-label { font-size: .875rem; color: var(--muted); }
+.cheki-group-picker { position: relative; min-width: 0; }
+.cheki-group-picker > summary { border: 1px solid var(--border-hover); border-radius: 8px; background: var(--bg); }
+.cheki-group-picker > summary span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cheki-group-menu { position: absolute; inset: calc(100% + 4px) auto auto 0; z-index: 2; width: min(280px, calc(100vw - 85px)); padding: 8px; background: var(--surface-raised); border: 1px solid var(--border-hover); border-radius: 8px; box-shadow: 0 8px 22px #090610a0; }
+.cheki-search-input { position: relative; display: block; min-width: 0; }
+.cheki-search-input [data-icon="search"] { position: absolute; top: 50%; left: 9px; transform: translateY(-50%); color: var(--subtle); pointer-events: none; }
+.event-form .cheki-search-input input { display: block; min-height: 42px; padding-inline-start: 33px; }
+.cheki-picker-groups { display: grid; max-height: min(215px, 30dvh); overflow: auto; margin-top: 5px; }
+.cheki-group-result { appearance: none; min-height: 36px; text-align: left; padding: 5px 8px; border: 1px solid transparent; border-radius: 5px; background: transparent; overflow-wrap: anywhere; }
+.cheki-group-result:hover { background: var(--surface); }
+.cheki-group-result[aria-pressed="true"], .cheki-picker-result[aria-pressed="true"] { color: #ffe4f4; background: #39253f; border-color: #a17495; }
+.cheki-picker-chosen, .cheki-price-presets { display: flex; flex-wrap: wrap; gap: 5px; align-content: start; }
+.cheki-picker-chosen .button, .cheki-price-presets .button { min-height: 34px; max-width: 100%; padding-inline: 7px; font-size: .8rem; overflow-wrap: anywhere; }
+.cheki-picker-results { max-height: min(230px, 38dvh); overflow: auto; display: grid; grid-auto-rows: max-content; gap: 5px; overscroll-behavior: contain; }
+.cheki-target-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cheki-picker-empty { grid-column: 1 / -1; padding: 5px 2px; }
+.cheki-picker-result {
+  display: grid; align-content: center; gap: 3px; padding: 7px 9px; min-width: 0; min-height: 44px; line-height: 1.3;
+  text-align: left; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); overflow-wrap: anywhere;
+}
+.cheki-picker-result:focus-visible { outline-offset: -3px; }
+.cheki-picker-result:hover:not([aria-pressed="true"]) { background: var(--surface-raised); }
+.cheki-picker-result small { font-size: .75rem; color: var(--muted); }
+.cheki-target-results .cheki-picker-result { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 7px; min-height: 52px; }
+.cheki-picker-avatar { position: relative; display: grid; place-items: center; width: 33px; height: 33px; border-radius: 6px; overflow: hidden; background: var(--surface-raised); color: var(--subtle); }
+.cheki-picker-avatar img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; }
+.cheki-picker-name { display: grid; min-width: 0; gap: 2px; }
+.cheki-picker-name :is(strong, small) { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cheki-preference-mark { border-radius: 4px; padding: 2px 5px; background: #35243b; color: #f6c6e3; font-size: .72rem; white-space: nowrap; }
+.cheki-calendar { border: 1px solid var(--border); border-radius: 14px; padding: 10px; background: var(--surface); }
+.cheki-calendar-toolbar, .cheki-calendar-month, .cheki-calendar-detail { display: flex; align-items: center; gap: 7px; }
+.cheki-calendar-toolbar, .cheki-calendar-detail { justify-content: space-between; }
+.cheki-calendar-toolbar { margin-bottom: 8px; }
+.cheki-calendar-month h3 { white-space: nowrap; }
+.cheki-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.cheki-calendar-weekday { color: var(--muted); font-size: .78rem; text-align: center; padding: 2px 0 5px; }
+.cheki-calendar-day { display: grid; align-content: start; justify-items: center; min-width: 0; min-height: 64px; padding: 5px 2px; gap: 2px; border: 1px solid var(--border); border-radius: 8px; background: #15101e; color: var(--muted); }
+.cheki-calendar-day strong { font: 650 1rem/1.3 var(--latin); font-variant-numeric: tabular-nums; }
+.cheki-calendar-day:hover { background: var(--surface-raised); }
+.cheki-calendar-day.has-records { color: var(--text); background: #2c1c36; border-color: #54405d; }
+.cheki-calendar-day[aria-current="date"] strong { color: #ffd2eb; }
+.cheki-calendar-day[aria-pressed="true"] { border-color: #dc9dc4; background: #3d2844; color: #fff1f8; }
+.cheki-calendar-count, .cheki-calendar-special { line-height: 1.2; font-size: .8rem; overflow-wrap: anywhere; }
+.cheki-calendar-count { color: #ffd4eb; }
+.cheki-calendar-special { color: var(--lime); }
+.cheki-calendar-detail { flex-wrap: wrap; border-top: 1px solid var(--border); margin-top: 10px; padding: 8px 2px 0; }
+.cheki-entry-footer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.cheki-entry-totals { color: #f1c7df; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.cheki-panel .event-form { margin-top: 10px; }
+.cheki-type-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 5px; align-items: center; padding-block: 4px; border-bottom: 1px solid var(--border); }
+@media (max-width: 670px) {
+  .cheki-main { padding-top: 15px; padding-bottom: calc(144px + env(safe-area-inset-bottom)); }
+  .cheki-top { margin-bottom: 11px; }
+  .cheki-tabs { position: fixed; z-index: 3; bottom: 0; margin: 0; left: 0; right: 0; border-radius: 0; gap: 2px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px 10px calc(4px + env(safe-area-inset-bottom)); }
+  .cheki-tabs .button { min-width: 0; flex-direction: column; gap: 2px; font-size: .76rem; }
+  .cheki-entry-actions { bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .cheki-notice { bottom: calc(126px + env(safe-area-inset-bottom)); }
+  .cheki-metrics { padding: 12px; }
+  .cheki-metrics dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cheki-filter-fields, .cheki-target-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cheki-choices .button { padding-inline: 7px; }
+  .cheki-target-results { grid-template-columns: minmax(0, 1fr); }
+  .cheki-calendar { padding: 6px; }
+  .cheki-calendar-grid { gap: 3px; }
+  .cheki-calendar-day { min-height: 55px; padding-inline: 1px; }
+  .cheki-calendar-count, .cheki-calendar-special { font-size: .69rem; }
+  .cheki-calendar-month .square { width: 34px; min-height: 36px; }
+}
+@media (max-width: 400px) {
+  .cheki-card { padding-inline: 9px; gap: 5px; }
+  .cheki-target-list { grid-template-columns: minmax(0, 1fr); }
+  .cheki-numbers { grid-template-columns: minmax(0, 1fr); }
+  .cheki-table :is(th,td) { padding-inline: 4px; }
+}

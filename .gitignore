@@ -1,0 +1,12 @@
+data/local.json
+data/local.json.tmp-*
+data/posters/
+data/cheki-photos/
+data/cheki-backups/
+data/weibo-cache/
+data/.ocr/
+data/.openai-key
+data/.openai-key.*
+.env
+.env.*
+.DS_Store
